@@ -222,6 +222,11 @@ nav button{position:relative}.bdg{background:#dc2626;color:#fff;border-radius:99
 #spv2{margin-bottom:10px}#sprev2{display:block;margin:0 auto;width:100%;border:1px solid var(--bd);border-radius:10px;background:#fff;box-shadow:var(--sh)}
 @media(max-width:640px){#L_t2 .t{grid-template-columns:1fr 124px 26px}#L_t2 .t .tw{grid-column:1/-1}#nm2,#ne2{flex:1 1 0!important;width:auto!important;min-width:0!important}}
 </style>
+<style>
+.lbl,.dash b,.k span,td.mh{color:var(--act,var(--ac))}
+:root[data-eff=dark] .mon{background:linear-gradient(90deg,#3a3318,#332d17);color:#e9d68a}
+:root[data-eff=dark] #sprev,:root[data-eff=dark] #sprev2{filter:brightness(.92)}
+</style>
 <div class="gate" id="gate"><form class="card" id="gf" style="max-width:380px;width:100%;margin:0"><div class="ttl">Providetech Manager</div><div class="sub" style="margin-bottom:12px">Sign in to continue.</div><label class="sub" for="gu">Username<input class="in" id="gu" name="username" autocomplete="username" autocapitalize="off" spellcheck="false"></label><label class="sub" for="gn" style="display:block;margin-top:10px">Your name (shown in the activity log)<input class="in" id="gn" name="displayname" autocomplete="name" maxlength="40"></label><label class="sub" for="gp" style="display:block;margin-top:10px">Password<input class="in" id="gp" name="password" type="password" autocomplete="current-password"></label><label class="sub" for="gk" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="gk" checked style="width:auto;margin:0"> Keep me signed in on this device</label><div id="ge" class="sub" style="color:#dc2626;min-height:18px;margin:8px 0" role="alert"></div><button class="b" type="submit" style="width:100%">Sign in</button></form></div><div class="w" id="app" hidden>
 <div class="hero"><div style="display:flex;align-items:center;gap:6px"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div><div><h1>Providetech Manager</h1><div class="sub" id="dt"></div><div class="synb" id="syn">Local only</div></div></div><div style="display:flex;gap:10px;align-items:center"><div id="clk"></div><button id="thb" title="Theme and background" style="border:0;border-radius:12px;padding:10px 12px;font-size:20px;cursor:pointer;background:rgba(255,255,255,.2)">🎨</button><button id="lgo" title="Sign out" style="border:0;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;cursor:pointer;background:rgba(255,255,255,.2);color:#fff">Sign out</button><span id="whoami" class="sub" style="color:#fff;opacity:.9"></span></div></div>
 <div class="card" id="thp" hidden style="margin-top:12px"><div class="lbl">MODE</div><div class="chips" id="thm"></div><div class="lbl" style="margin-top:12px">ACCENT COLORS (header, buttons, highlights)</div><div class="chips" id="tha"></div><div class="lbl" style="margin-top:12px">BACKGROUND COLOR</div><div class="chips" id="thc"></div><div class="lbl" style="margin-top:12px">DATA BACKUP / MOVE DATA</div><div class="chips"><button class="chip" id="bkx">Export all data</button><label class="chip" style="cursor:pointer">Import data<input type="file" id="bki" accept=".json,application/json" hidden></label></div><div class="sub" id="bkm" style="margin-top:6px">Use Export in your old copy, then Import here to move your data into the shared page.</div></div>
@@ -519,8 +524,8 @@ const H=['Name','Business/FB Page','Sales Representative','Stage','Phone','Email
 W.sheets.push({n,a:0,secs:[{n:'All clients',h:H,hf:H.map(()=>({bg:'#274e13',fg:'#fff',al:'center'})),r:rows,f:fm}]});save();
 const clr=await ask('"'+n+'" was created with '+rows.length+' clients.\n\nAlso empty the pipeline now so you can start a new set? Emptying also removes these clients from the weekly and monthly reports.',{yes:'Empty pipeline',no:'Keep pipeline'});if(clr){CRM=[];cs()}crm()};
 $('#cc').onclick=async()=>{if(CRM.length&&await ask('Delete all '+CRM.length+' clients from the pipeline? They will also leave the weekly and monthly reports. Download those reports first if you need them.')){CRM=[];cs();crm()}};
-const ACC=[['Default','',''],['Ocean','#0369a1','#0891b2'],['Royal','#4338ca','#7c3aed'],['Sunset','#c2410c','#db2777'],['Forest','#15803d','#0d9488'],['Berry','#be185d','#7e22ce'],['Gold','#b45309','#ca8a04'],['Ruby','#b91c1c','#be123c'],['Graphite','#334155','#475569'],['Aqua','#0e7490','#2563eb'],['Lime','#4d7c0f','#15803d']];
-const BG={light:[['Default',''],['Warm','#fbf3e4'],['Mint','#e6f4ec'],['Sky','#e4f0fb'],['Rose','#fbe9f0'],['Lavender','#eeeafb'],['White','#ffffff'],['Peach','#fde8dc'],['Lemon','#fbf8dc'],['Aqua','#dcf7f5'],['Lilac','#f0e1fa'],['Slate','#dfe5ee'],['Aurora','linear-gradient(135deg,#dbeafe,#e9d5ff 50%,#fbcfe8)'],['Sunrise','linear-gradient(135deg,#fef3c7,#fecdd3)'],['Ocean','linear-gradient(135deg,#cffafe,#bfdbfe)'],['Meadow','linear-gradient(135deg,#d9f99d,#a7f3d0)'],['Coral','#fde4e1'],['Sand','#f3ead9'],['Sage','#e3ebdd'],['Powder','#e3eefc'],['Blush','#fce7f3'],['Mist','#e8eef0'],['Candy','linear-gradient(135deg,#fbcfe8,#c7d2fe)'],['Citrus','linear-gradient(135deg,#fef08a,#fed7aa)'],['Glacier','linear-gradient(135deg,#e0f2fe,#ccfbf1)'],['Dusk','linear-gradient(135deg,#fde68a,#f9a8d4 60%,#c4b5fd)']],dark:[['Default',''],['Black','#000000'],['Forest','#0c1f17'],['Navy','#0a1633'],['Plum','#1a1026'],['Charcoal','#1c1f26'],['Crimson','#220b12'],['Deep Teal','#06222a'],['Indigo','#12103a'],['Espresso','#1f1510'],['Cyber','linear-gradient(135deg,#0f0c29,#302b63 55%,#24243e)'],['Neon Sea','linear-gradient(135deg,#020617,#0c4a6e 60%,#134e4a)'],['Nebula','linear-gradient(135deg,#1e1b4b,#581c87 55%,#831843)'],['Matrix','linear-gradient(135deg,#000,#052e16)'],['Ember','linear-gradient(135deg,#1c1033,#7c2d12 130%)'],['Midnight','#050816'],['Graphite','#141414'],['Moss','#101a10'],['Wine','#2a0d1c'],['Steel','#0f1b2a'],['Ink','#0b0b1e'],['Abyss','linear-gradient(135deg,#020617,#1e3a8a)'],['Volcano','linear-gradient(135deg,#1a0505,#7f1d1d 120%)'],['Northern','linear-gradient(135deg,#022c22,#1e1b4b 70%,#4c1d95)'],['Synthwave','linear-gradient(135deg,#1a0b3b,#4a0e4e 55%,#0e7490)']]};
+const ACC=[['Default','',''],['Ocean','#0369a1','#0e7c9a'],['Royal','#4338ca','#5a49d6'],['Sunset','#b8450f','#c9582a'],['Forest','#15803d','#2a8a56'],['Berry','#a3195b','#b23a78'],['Gold','#a35a0b','#b3740f'],['Ruby','#b91c1c','#c53b3b'],['Graphite','#334155','#475569'],['Aqua','#0e7490','#0f8a8f'],['Lime','#4d7c0f','#5b8c1a'],['Calm','#2f6f8f','#3b7f93']];
+const BG={light:[['Default',''],['Warm','#fbf3e4'],['Mint','#e6f4ec'],['Sky','#e4f0fb'],['Rose','#fbe9f0'],['Lavender','#eeeafb'],['White','#f8fafc'],['Peach','#fde8dc'],['Lemon','#fbf8dc'],['Aqua','#dcf7f5'],['Lilac','#f0e1fa'],['Slate','#dfe5ee'],['Aurora','linear-gradient(135deg,#e3edfb,#ece3f8 50%,#f8e3ee)'],['Sunrise','linear-gradient(135deg,#fbf1d6,#f8e1e3)'],['Ocean','linear-gradient(135deg,#dbf2f6,#d8e6f7)'],['Meadow','linear-gradient(135deg,#e7f3d3,#d3eee0)'],['Coral','#fde4e1'],['Sand','#f3ead9'],['Sage','#e3ebdd'],['Paper','#f1ede4'],['Powder','#e3eefc'],['Blush','#fce7f3'],['Mist','#e8eef0'],['Candy','linear-gradient(135deg,#f6dfec,#dadff7)'],['Citrus','linear-gradient(135deg,#f7f0cc,#f8e5d1)'],['Glacier','linear-gradient(135deg,#e0f2fe,#ccfbf1)'],['Dusk','linear-gradient(135deg,#f8ead0,#f3dbe8 60%,#e2dcf5)']],dark:[['Default',''],['Black','#06080c'],['Forest','#0c1f17'],['Navy','#0a1633'],['Plum','#1a1026'],['Charcoal','#1c1f26'],['Crimson','#220b12'],['Deep Teal','#06222a'],['Indigo','#12103a'],['Espresso','#1f1510'],['Cyber','linear-gradient(135deg,#0f0c29,#302b63 55%,#24243e)'],['Neon Sea','linear-gradient(135deg,#020617,#0c4a6e 60%,#134e4a)'],['Nebula','linear-gradient(135deg,#1a1840,#35204f 55%,#4a2040)'],['Matrix','linear-gradient(135deg,#050807,#0a2216)'],['Ember','linear-gradient(135deg,#1b1530,#40231a 130%)'],['Midnight','#050816'],['Graphite','#141414'],['Moss','#101a10'],['Soft Dark','#131820'],['Wine','#2a0d1c'],['Steel','#0f1b2a'],['Ink','#0b0b1e'],['Abyss','linear-gradient(135deg,#020617,#1e3a8a)'],['Volcano','linear-gradient(135deg,#1a0808,#4a1c1c 120%)'],['Northern','linear-gradient(135deg,#06261f,#1c1a42 70%,#33206b)'],['Synthwave','linear-gradient(135deg,#1a1038,#3a1a50 55%,#14566a)']]};
 let T=ld('mgr_theme',{m:'auto',l:'',d:''});
 const eff=()=>T.m==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):T.m;
 function tone(r,c,e){['--card','--bd','--tx','--mu','--ac','--ac2'].forEach(v=>r.style.removeProperty(v));if(c){const m=c.match(/#([0-9a-f]{6})/i);if(m){const n=parseInt(m[1],16),R=(n>>16&255)/255,G=(n>>8&255)/255,B=(n&255)/255,mx=Math.max(R,G,B),mn=Math.min(R,G,B),l=(mx+mn)/2,d=mx-mn;let h=0;if(d){h=mx===R?((G-B)/d)%6:mx===G?(B-R)/d+2:(R-G)/d+4;h=(h*60+360)%360}const sat=d?d/(1-Math.abs(2*l-1)):0,H=sat<.12?200:Math.round(h),dk=e==='dark',L=Math.round(l*100),p=(k,v)=>r.style.setProperty(k,v);
@@ -1292,6 +1297,38 @@ let m2=false;try{m2=localStorage.getItem('ui_p2min')==='1'}catch(e){}
 applyMin(m2);
 $('#min2').onclick=()=>{m2=!m2;applyMin(m2);try{localStorage.setItem('ui_p2min',m2?'1':'0')}catch(e){}};
 draw2();
+})();
+</script>
+
+<script>
+/* ===== COLOR HARMONY: keeps text readable and accent colors from clashing, whatever theme is chosen ===== */
+(()=>{
+const r=document.documentElement,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const rgbOf=v=>{const t=document.createElement('i');t.style.color=String(v).trim();document.body.append(t);const m=(getComputedStyle(t).color.match(/[\d.]+/g)||[0,0,0]).map(Number);t.remove();return m.slice(0,3)};
+const lum=c=>{const f=x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const toHsl=([R,G,B])=>{R/=255;G/=255;B/=255;const mx=Math.max(R,G,B),mn=Math.min(R,G,B),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===R?((G-B)/d)%6:mx===G?(B-R)/d+2:(R-G)/d+4;h=(h*60+360)%360}return[h,s*100,l*100]};
+const hsl=(h,s,l)=>'hsl('+Math.round(h)+' '+Math.round(s)+'% '+Math.round(l)+'%)';
+const fit=(h,s,l,bg,min,dir)=>{let c=hsl(h,s,l);for(let i=0;i<70&&cr(rgbOf(c),bg)<min;i++){l=clamp(l+dir,0,100);c=hsl(h,s,l)}return c};
+function harmonize(){try{
+ const dk=eff()==='dark';r.dataset.eff=dk?'dark':'light';r.style.removeProperty('--act');
+ const cs=getComputedStyle(r),g=v=>cs.getPropertyValue(v).trim(),card=rgbOf(g('--card')),white=[255,255,255];
+ const T1=toHsl(rgbOf(g('--tx'))),M1=toHsl(rgbOf(g('--mu')));
+ r.style.setProperty('--tx',fit(T1[0],T1[1],T1[2],card,9,dk?1:-1));
+ r.style.setProperty('--mu',fit(M1[0],M1[1],M1[2],card,5,dk?1:-1));
+ let[h1,s1,l1]=toHsl(rgbOf(g('--ac'))),[h2,s2,l2]=toHsl(rgbOf(g('--ac2')));
+ const d=((h2-h1+540)%360)-180;if(Math.abs(d)>40)h2=(h1+Math.sign(d)*40+360)%360;
+ s1=Math.min(s1,68);s2=Math.min(s2,68);
+ r.style.setProperty('--ac',fit(h1,s1,l1,white,4.6,-1));r.style.setProperty('--ac2',fit(h2,s2,l2,white,4.6,-1));
+ r.style.setProperty('--act',fit(h1,s1,dk?Math.max(l1,60):l1,card,4.6,dk?1:-1));
+}catch(e){}}
+const _t=window.theme;window.theme=function(){_t();harmonize()};
+if(matchMedia('(prefers-color-scheme: dark)').addEventListener)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>harmonize());
+window.harmonize=harmonize;
+/* one-tap calm preset */
+const p=$('#thp');if(p){p.insertAdjacentHTML('afterbegin','<div class="chips" style="margin-bottom:12px"><button class="chip s" id="thcm" title="Soft colors that are easy on the eyes">✨ Easy on the eyes</button></div>');
+$('#thcm').onclick=()=>{T.a=ACC.findIndex(a=>a[0]==='Calm');T.l=(BG.light.find(b=>b[0]==='Paper')||[0,''])[1];T.d=(BG.dark.find(b=>b[0]==='Soft Dark')||[0,''])[1];sv('mgr_theme',T);theme()}}
+theme();
 })();
 </script>
 </body></html>
