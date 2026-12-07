@@ -239,15 +239,15 @@ nav button{position:relative}.bdg{background:#dc2626;color:#fff;border-radius:99
 <div class="card"><div class="lbl">PREVIEW</div><div class="chips" id="spv"><button class="chip s on" data-pv="i">Image (PNG)</button><button class="chip s" data-pv="p">PDF (A4)</button></div><canvas id="sprev"></canvas><div class="sub" style="text-align:center;margin-top:8px">This is exactly what gets downloaded. Updates as you edit the tasks.</div></div>
 
 <div id="p2wrap">
-<div class="card" id="ph2" style="margin-top:26px;border-top:4px solid var(--ac2)"><div class="lbl">PERSON 2 · DAILY TASKS</div><input id="pn2" class="in" placeholder="Person’s name (example: Sir Ian)" maxlength="40" autocomplete="off" style="margin:0"></div>
+<div class="card" id="ph2" style="margin-top:26px;border-top:4px solid var(--ac2)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="lbl" style="margin:0">PERSON 2 · DAILY TASKS</div><button class="b g" id="min2" aria-expanded="true" title="Hide or show the tasks of Person 2">Minimize ▲</button></div><input id="pn2" class="in" placeholder="Person’s name (example: Sir Ian)" maxlength="40" autocomplete="off" style="margin:8px 0 0"></div>
 <div class="card"><b>Overall progress</b> <span id="pt2" class="sub"></span><div class="bar"><i id="pb2"></i></div></div>
-<div class="card"><div class="row" style="margin-top:0"><input id="nm2" type="text" placeholder="Start (9:00 AM)" maxlength="10" autocomplete="off" style="flex:none;width:140px" title="Start time"><span class="sub" style="align-self:center">to</span><input id="ne2" type="text" placeholder="End (9:30 AM)" maxlength="10" autocomplete="off" style="flex:none;width:140px" title="End time"><input id="nt2" placeholder="Task / activity"><select id="nr2" class="in" title="How often this task repeats" style="flex:none;min-width:150px"><option value="d">Every day</option><option value="wk">Weekdays (Mon-Fri)</option><option value="dow:1">Every Monday</option><option value="dow:2">Every Tuesday</option><option value="dow:3">Every Wednesday</option><option value="dow:4">Every Thursday</option><option value="dow:5">Every Friday</option><option value="dow:6">Every Saturday</option><option value="dow:0">Every Sunday</option><option value="once">Today only</option></select><button class="b" id="na2">+ Add</button></div>
+<div id="p2body"><div class="card"><div class="row" style="margin-top:0"><input id="nm2" type="text" placeholder="Start (9:00 AM)" maxlength="10" autocomplete="off" style="flex:none;width:140px" title="Start time"><span class="sub" style="align-self:center">to</span><input id="ne2" type="text" placeholder="End (9:30 AM)" maxlength="10" autocomplete="off" style="flex:none;width:140px" title="End time"><input id="nt2" placeholder="Task / activity"><select id="nr2" class="in" title="How often this task repeats" style="flex:none;min-width:150px"><option value="d">Every day</option><option value="wk">Weekdays (Mon-Fri)</option><option value="dow:1">Every Monday</option><option value="dow:2">Every Tuesday</option><option value="dow:3">Every Wednesday</option><option value="dow:4">Every Thursday</option><option value="dow:5">Every Friday</option><option value="dow:6">Every Saturday</option><option value="dow:0">Every Sunday</option><option value="once">Today only</option></select><button class="b" id="na2">+ Add</button></div>
 <div class="th2" style="margin-top:12px"><span>TIME (START - END)</span><span>TASK / ACTIVITIES</span><span>STATUS</span><span></span></div>
 <div id="L_t2"></div><div class="sub" id="emp2" hidden>No tasks yet. Add a start time, an end time and a task above.</div>
 <div class="row"><button class="b g" id="rs2">Reset status</button><button class="b g" id="cd2">Delete completed</button><button class="b g" id="cy2">Copy yesterday’s tasks</button></div></div>
 <div class="card"><div class="lbl">DOWNLOAD TODAY’S SCHEDULE · PERSON 2</div><div class="sub" style="margin-bottom:8px">Image: 1800 × 1800 px. PDF: A4 portrait.</div><div class="row" style="margin-top:0"><button class="b" id="sdi2">Download image (PNG)</button><button class="b" id="sdp2">Download PDF (A4)</button></div></div>
 <div class="card"><div class="lbl">PREVIEW · PERSON 2</div><div class="chips" id="spv2"><button class="chip s on" data-pv="i">Image (PNG)</button><button class="chip s" data-pv="p">PDF (A4)</button></div><canvas id="sprev2"></canvas><div class="sub" style="text-align:center;margin-top:8px">This is exactly what gets downloaded. Updates as you edit the tasks.</div></div>
-</div>
+</div></div>
 </section>
 
 <section id="clients" hidden>
@@ -1287,6 +1287,10 @@ LOGO.addEventListener('load',()=>{try{sprev2()}catch(e){}});
 
 /* live updates from other devices */
 window.__p2={draw:draw2,reload(k){if(k===KT){TK2=ld(KT,[]);if(!Array.isArray(TK2))TK2=[];fixT();draw2()}else if(k===KD){S2=ld(KD,null);fixS();draw2()}else if(k==='mgr_pname1'){$('#pn1').value=ld(k,'')||'';try{sprev()}catch(e){}}else if(k==='mgr_pname2'){$('#pn2').value=ld(k,'')||'';try{sprev2()}catch(e){}}}};
+const applyMin=m=>{$('#p2body').hidden=m;$('#min2').textContent=m?'Expand ▼':'Minimize ▲';$('#min2').setAttribute('aria-expanded',String(!m))};
+let m2=false;try{m2=localStorage.getItem('ui_p2min')==='1'}catch(e){}
+applyMin(m2);
+$('#min2').onclick=()=>{m2=!m2;applyMin(m2);try{localStorage.setItem('ui_p2min',m2?'1':'0')}catch(e){}};
 draw2();
 })();
 </script>
