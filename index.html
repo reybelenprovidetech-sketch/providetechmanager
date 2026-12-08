@@ -227,12 +227,38 @@ nav button{position:relative}.bdg{background:#dc2626;color:#fff;border-radius:99
 :root[data-eff=dark] .mon{background:linear-gradient(90deg,#3a3318,#332d17);color:#e9d68a}
 :root[data-eff=dark] #sprev,:root[data-eff=dark] #sprev2{filter:brightness(.92)}
 </style>
+<style>
+nav button[data-p=home]::before{content:'\1F3E0'}
+#hm .hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:14px}
+#hm .hg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-bottom:14px}
+#hm .hg2>.card{margin:0}
+#hm .hk{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:14px;padding:12px 14px;box-shadow:var(--sh);cursor:default}
+#hm .hk[data-go]{cursor:pointer}
+#hm .hk .l{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;color:var(--mu)}
+#hm .hk b{display:block;font-size:26px;line-height:1.25;color:var(--tx)}
+#hm .hs{font-size:12px;color:var(--mu)}
+#hm .up{color:#15803d!important}#hm .dn{color:#b91c1c!important}
+:root[data-eff=dark] #hm .up{color:#4ade80!important}:root[data-eff=dark] #hm .dn{color:#f87171!important}
+#hm .ph{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+#hm .hp{display:grid;grid-template-columns:minmax(70px,110px) 1fr 62px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+#hm .hp>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#hm .hp>b{text-align:right}
+#hm .hb{height:10px;background:var(--bd);border-radius:6px;overflow:hidden}#hm .hb i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+#hm .pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;margin:2px 4px 2px 0;color:#fff}
+#hm .pill.z{background:var(--bd);color:var(--tx)}
+#hm .fl{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--bd);font-size:13px;cursor:pointer}
+#hm .fl:first-of-type{border-top:0}
+#hm .ck3{display:flex;gap:8px;align-items:flex-start;margin:7px 0;font-size:13px}
+#hm .ck3 i{font-style:normal;font-weight:800;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:12px;background:var(--bd);color:var(--tx)}
+#hm .ck3.ok i{background:#16a34a;color:#fff}
+#hm .leg{display:flex;gap:14px;font-size:12px;color:var(--mu);margin-bottom:4px}#hm .leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+</style>
 <div class="gate" id="gate"><form class="card" id="gf" style="max-width:380px;width:100%;margin:0"><div class="ttl">Providetech Manager</div><div class="sub" style="margin-bottom:12px">Sign in to continue.</div><label class="sub" for="gu">Username<input class="in" id="gu" name="username" autocomplete="username" autocapitalize="off" spellcheck="false"></label><label class="sub" for="gn" style="display:block;margin-top:10px">Your name (shown in the activity log)<input class="in" id="gn" name="displayname" autocomplete="name" maxlength="40"></label><label class="sub" for="gp" style="display:block;margin-top:10px">Password<input class="in" id="gp" name="password" type="password" autocomplete="current-password"></label><label class="sub" for="gk" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="gk" checked style="width:auto;margin:0"> Keep me signed in on this device</label><div id="ge" class="sub" style="color:#dc2626;min-height:18px;margin:8px 0" role="alert"></div><button class="b" type="submit" style="width:100%">Sign in</button></form></div><div class="w" id="app" hidden>
 <div class="hero"><div style="display:flex;align-items:center;gap:6px"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div><div><h1>Providetech Manager</h1><div class="sub" id="dt"></div><div class="synb" id="syn">Local only</div></div></div><div style="display:flex;gap:10px;align-items:center"><div id="clk"></div><button id="thb" title="Theme and background" style="border:0;border-radius:12px;padding:10px 12px;font-size:20px;cursor:pointer;background:rgba(255,255,255,.2)">🎨</button><button id="lgo" title="Sign out" style="border:0;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;cursor:pointer;background:rgba(255,255,255,.2);color:#fff">Sign out</button><span id="whoami" class="sub" style="color:#fff;opacity:.9"></span></div></div>
 <div class="card" id="thp" hidden style="margin-top:12px"><div class="lbl">MODE</div><div class="chips" id="thm"></div><div class="lbl" style="margin-top:12px">ACCENT COLORS (header, buttons, highlights)</div><div class="chips" id="tha"></div><div class="lbl" style="margin-top:12px">BACKGROUND COLOR</div><div class="chips" id="thc"></div><div class="lbl" style="margin-top:12px">DATA BACKUP / MOVE DATA</div><div class="chips"><button class="chip" id="bkx">Export all data</button><label class="chip" style="cursor:pointer">Import data<input type="file" id="bki" accept=".json,application/json" hidden></label></div><div class="sub" id="bkm" style="margin-top:6px">Use Export in your old copy, then Import here to move your data into the shared page.</div></div>
-<nav id="nav"><button data-p="today" class="on">Today</button><button data-p="crm">CRM</button><button data-p="report">Daily Report</button><button data-p="activity" id="nav_act" hidden>Activity log</button></nav>
+<nav id="nav"><button data-p="home" class="on">Home</button><button data-p="today">Today</button><button data-p="crm">CRM</button><button data-p="report">Daily Report</button><button data-p="activity" id="nav_act" hidden>Activity log</button></nav>
 
-<section id="today"><div class="mon" id="mon" hidden>Monday: Team meeting at 11:00 AM.</div>
+<section id="home"><div id="hm"></div></section>
+<section id="today" hidden><div class="mon" id="mon" hidden>Monday: Team meeting at 11:00 AM.</div>
 <div class="card" id="ph1"><div class="lbl">PERSON 1 · DAILY TASKS</div><input id="pn1" class="in" placeholder="Person’s name (example: Mam Kath)" maxlength="40" autocomplete="off" style="margin:0"></div>
 <div class="dash"><div><span>DONE</span><b id="d1">0</b></div><div><span>PENDING</span><b id="d2">0</b></div><div><span>NEXT UP</span><b id="d3">-</b></div></div>
 <div class="card"><b>Overall progress</b> <span id="pt" class="sub"></span><div class="bar"><i id="pb"></i></div></div>
@@ -391,7 +417,7 @@ $('#sdi').onclick=async()=>{await logoReady();schedCanvas(1800,1800).toBlob(b=>s
 function sprev(){const v=$('#sprev');if(!v)return;const p=SPV==='p',w=p?620:900,h=p?877:900,c=schedCanvas(w,h);v.width=w;v.height=h;v.style.maxWidth=p?'520px':'100%';v.getContext('2d').drawImage(c,0,0)}
 document.querySelectorAll('#spv .chip').forEach(b=>b.onclick=()=>{SPV=b.dataset.pv;document.querySelectorAll('#spv .chip').forEach(z=>z.classList.toggle('on',z===b));sprev()});
 $('#sdp').onclick=async()=>{await logoReady();const c=schedCanvas(1240,1754);await saveFile('Today Schedule '+(PNV(1)?PNF(1)+' ':'')+today+'.pdf',mkPdf([{d:jb(c),w:c.width,h:c.height}]))};
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));['today','report','crm','activity'].forEach(p=>$('#'+p).hidden=p!==b.dataset.p);if(b.dataset.p==='activity')actRender();if(b.dataset.p==='crm'){topbar();mode==='data'?table():mode==='week'?weekly():mode==='subs'?subs():crm()};if(b.dataset.p==='report')rep()});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));['home','today','report','crm','activity'].forEach(p=>$('#'+p).hidden=p!==b.dataset.p);if(b.dataset.p==='activity')actRender();if(b.dataset.p==='home')homeRender();if(b.dataset.p==='crm'){topbar();mode==='data'?table():mode==='week'?weekly():mode==='subs'?subs():crm()};if(b.dataset.p==='report')rep()});
 function csv(t){const r=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'&&t[i+1]==='"'){f+='"';i++}else if(c==='"')q=false;else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);r.push(row);row=[];f=''}else f+=c}row.push(f);r.push(row);return r.filter(x=>x.some(y=>y.trim()))}
 const mon=new Date().toLocaleString('en-US',{month:'long',year:'numeric'});
 let W=ld('mgr_wb2',null);
@@ -709,7 +735,7 @@ window.alert=m=>{say(m)};
 (()=>{const ACCTS={manager:{h:'57d45ea5f695b636d6027fc3536be998a861277f30be0412eb1ca47618841142',r:'manager',label:'Manager'},admin:{h:'b58ed58c4b9a3d36aec35c75d643fa5c5d91ddda8883128715ea8bba059da254',r:'admin',label:'Admin'}},gate=$('#gate'),app=$('#app');
 const sha=async s=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return null}};
 const stored=()=>{try{return JSON.parse(localStorage.getItem('auth_ok')||sessionStorage.getItem('auth_ok')||'null')}catch(e){return null}};
-const enter=(who,fresh)=>{WHO=who;gate.hidden=true;app.hidden=false;$('#whoami').textContent=who.n+' · '+(who.r==='admin'?'Admin':'Manager');const isA=who.r==='admin';$('#nav_act').hidden=!isA;if(isA)setTimeout(actStart,0);if(!isA&&!$('#activity').hidden){$('#activity').hidden=true;$('#today').hidden=false;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.p==='today'))}if(fresh)logEv('Signed in','');try{tick();draw();if(!$('#report').hidden)rep()}catch(e){}};
+const enter=(who,fresh)=>{WHO=who;gate.hidden=true;app.hidden=false;$('#whoami').textContent=who.n+' · '+(who.r==='admin'?'Admin':'Manager');const isA=who.r==='admin';$('#nav_act').hidden=!isA;if(isA)setTimeout(actStart,0);if(!isA&&!$('#activity').hidden){$('#activity').hidden=true;$('#home').hidden=false;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.p==='home'))}if(fresh)logEv('Signed in','');try{tick();draw();if(!$('#report').hidden)rep();if(!$('#home').hidden&&window.homeRender)homeRender()}catch(e){}};
 const leave=async()=>{try{await logEv('Signed out','',true)}catch(e){}try{localStorage.removeItem('auth_ok');sessionStorage.removeItem('auth_ok')}catch(e){}WHO=null;app.hidden=true;gate.hidden=false;$('#gp').value='';$('#ge').textContent='';$('#gu').focus()};
 const st=stored();if(!window.__SEC&&st&&ACCTS[st.r]&&st.h===ACCTS[st.r].h&&st.n)enter({r:st.r,n:st.n},false);else $('#gu').focus();
 try{const n=localStorage.getItem('auth_name');if(n&&!$('#gn').value)$('#gn').value=n}catch(e){}
@@ -1329,6 +1355,81 @@ window.harmonize=harmonize;
 const p=$('#thp');if(p){p.insertAdjacentHTML('afterbegin','<div class="chips" style="margin-bottom:12px"><button class="chip s" id="thcm" title="Soft colors that are easy on the eyes">✨ Easy on the eyes</button></div>');
 $('#thcm').onclick=()=>{T.a=ACC.findIndex(a=>a[0]==='Calm');T.l=(BG.light.find(b=>b[0]==='Paper')||[0,''])[1];T.d=(BG.dark.find(b=>b[0]==='Soft Dark')||[0,''])[1];sv('mgr_theme',T);theme()}}
 theme();
+})();
+</script>
+
+<script>
+/* ===== HOME DASHBOARD: one-screen summary of tasks, sales, pipeline, follow-ups, attendance and reports ===== */
+(()=>{
+let hmM='week';
+const nowHM=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const pc=(a,b)=>b?Math.round(a/b*100):0,mny=v=>peso(v)||'\u20b10';
+const dlt=(c,p,lab)=>{const d=c-p;return d===0?'<span class="hs">same as '+lab+'</span>':'<span class="hs '+(d>0?'up':'dn')+'">'+(d>0?'\u25b2 +'+d:'\u25bc \u2212'+Math.abs(d))+' vs '+lab+'</span>'};
+const tinfo=(arr,done,ip)=>{const a=arr.filter(tAct),n=nowHM(),pend=a.filter(x=>!done[x.id]).sort((p,q)=>(p.tm||'99:99').localeCompare(q.tm||'99:99'));
+ const cur=pend.find(x=>ip[x.id]);return{tot:a.length,done:a.length-pend.length,ip:pend.filter(x=>ip[x.id]).length,pend:pend.length,late:pend.filter(x=>x.te&&x.te<n).length,cur,next:cur?null:(pend.find(x=>(x.tm||'99:99')>=n)||pend[0])}};
+function persons(){const s2=ld('mgr_day2',null)||{},d2=s2.date===today?s2:{},t2=ld('mgr_tasks2',[]);
+ return[Object.assign({name:PNV(1)||'Person 1'},tinfo(TK,S.done||{},S.ip||{})),Object.assign({name:PNV(2)||'Person 2'},tinfo(Array.isArray(t2)?t2:[],d2.done||{},d2.ip||{}))]}
+function attInfo(sfx){const k='mgr_att_'+today+sfx,a=ld(k,{})||{},g=t=>EMP.filter(n=>(a[n]||'P')===t);let has=false;try{has=localStorage.getItem(k)!==null}catch(e){}return{has,P:g('P'),L:g('L'),H:g('H'),V:g('V'),A:g('A')}}
+const AL=[['P','Present','aP'],['L','Late','aL'],['H','Half day','aH'],['V','On leave','aV'],['A','Absent','aA']];
+function attBlock(lab,a){if(!EMP.length)return'';if(!a.has)return'<div class="hs" style="margin:6px 0"><b>'+lab+':</b> not recorded yet</div>';
+ return'<div style="margin:8px 0"><b style="font-size:13px">'+lab+'</b><div>'+AL.map(o=>'<span class="pill '+(a[o[0]].length?o[2]:'z')+'">'+o[1]+' '+a[o[0]].length+'</span>').join('')+'</div>'
+ +['A','L','V','H'].filter(k=>a[k].length).map(k=>'<div class="hs">'+AL.find(o=>o[0]===k)[1]+': '+a[k].map(esc).join(', ')+'</div>').join('')+'</div>'}
+function homeRender(){const el=$('#hm');if(!el)return;try{
+ const now=new Date(),P=persons(),wk=wkData(now,'week'),mo=wkData(now,'month'),sel=hmM==='month'?mo:wk,hr=now.getHours();
+ const tt=P[0].tot+P[1].tot,td=P[0].done+P[1].done,late=P[0].late+P[1].late;
+ const cnt={};ST.forEach(x=>cnt[x]=CRM.filter(c=>c.st===x).length);const mx=Math.max(1,...Object.values(cnt));
+ const op=CRM.filter(c=>['Lead','Contacted','Meeting','Proposal'].includes(c.st)),opv=op.reduce((a,c)=>a+(+c.val||0),0);
+ const won=cnt['Closed (New)']+cnt['Renewal'],wr=pc(won,won+cnt['Lost']);
+ const due=CRM.filter(c=>c.fu&&c.fu<=today&&c.st!=='Lost').sort((a,b)=>a.fu<b.fu?-1:1),over=due.filter(c=>c.fu<today).length;
+ const A1=attInfo(''),A2=attInfo('_pm'),aAny=EMP.length&&A1.has;
+ let rptDone=false;try{rptDone=!!((ld('mgr_rep_'+today,{t:''})||{}).t||'').trim()}catch(e){}
+ const lbMax=Math.max(1,...sel.rl.map(r=>r.t));
+ const wc=wk.cur.nn+wk.cur.nr,mc=mo.cur.nn+mo.cur.nr;
+ const tile=(l,v,sub,go)=>'<div class="hk"'+(go?' data-go="'+go+'"':'')+'><span class="l">'+l+'</span><b>'+v+'</b>'+sub+'</div>';
+ const pcard=p=>{const pr=pc(p.done,p.tot);return'<div class="card"><div class="ph"><div class="lbl" style="margin:0">'+esc(p.name).toUpperCase()+' \u00b7 TODAY</div><b>'+p.done+' / '+p.tot+'</b></div><div class="bar" style="margin:10px 0 8px"><i style="width:'+pr+'%"></i></div>'
+  +(p.tot?'<span class="pill '+(p.pend?'aL':'z')+'">Pending '+p.pend+'</span><span class="pill '+(p.ip?'aH':'z')+'">In progress '+p.ip+'</span><span class="pill '+(p.late?'aA':'z')+'">Late '+p.late+'</span>'
+  +'<div class="hs" style="margin-top:6px">'+(p.cur?'In progress: <b>'+f12(p.cur.tm)+'</b> '+esc(p.cur.t):p.next?'Next up: <b>'+f12(p.next.tm)+'</b> '+esc(p.next.t):'\u2705 All tasks done for today')+'</div>':'<div class="hs">No tasks scheduled for today.</div>')+'</div>'};
+ const chk=(ok,t)=>'<div class="ck3'+(ok?' ok':'')+'"><i>'+(ok?'\u2713':'')+'</i><span>'+t+'</span></div>';
+ el.innerHTML=
+ '<div class="card"><div class="ph"><div><div class="lbl">HOME DASHBOARD</div><div class="ttl">'+(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+' \u00b7 '+now.toLocaleDateString('en-PH',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'</div></div><button class="b g" id="hmr">\u21bb Refresh</button></div><div class="sub" style="margin-top:4px">Updated '+now.toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'})+' \u00b7 refreshes automatically</div>'
+ +(($('#mon')&&!$('#mon').hidden)?'<div class="mon" style="margin:10px 0 0">'+esc($('#mon').textContent)+'</div>':'')+'</div>'
+ +'<div class="hg">'
+ +tile('TASKS TODAY',td+' / '+tt,'<span class="hs">'+pc(td,tt)+'% done'+(late?' \u00b7 <span class="dn">'+late+' late</span>':'')+'</span>','today')
+ +tile('SALES THIS WEEK',wc,'<span class="hs">'+mny(wk.cur.val)+'</span><br>'+dlt(wc,wk.prev.nn+wk.prev.nr,'last week'),'crm')
+ +tile('SALES THIS MONTH',mc,'<span class="hs">'+mny(mo.cur.val)+'</span><br>'+dlt(mc,mo.prev.nn+mo.prev.nr,'last month'),'crm')
+ +tile('OPEN PIPELINE',op.length,'<span class="hs">'+(opv?mny(opv)+' potential':'open deals')+'</span>','crm')
+ +tile('FOLLOW-UPS DUE',due.length,'<span class="hs '+(over?'dn':'')+'">'+(due.length?over+' overdue \u00b7 '+(due.length-over)+' today':'All clear')+'</span>','crm')
+ +tile('ATTENDANCE TODAY',aAny?A1.P.length+A1.L.length+A1.H.length+' / '+EMP.length:'\u2013','<span class="hs">'+(aAny?'in \u00b7 '+A1.A.length+' absent \u00b7 '+A1.V.length+' leave':(EMP.length?'Not recorded yet':'No employees added'))+'</span>','att')
+ +'</div>'
+ +'<div class="hg2">'+pcard(P[0])+pcard(P[1])+'</div>'
+ +'<div class="hg2"><div class="card"><div class="ph"><div class="lbl" style="margin:0">SALES \u00b7 '+(hmM==='month'?'THIS MONTH':'THIS WEEK')+' ('+esc(sel.rng)+')</div><div class="chips" style="margin:0"><button class="chip s'+(hmM==='week'?' on':'')+'" data-hm="week">Week</button><button class="chip s'+(hmM==='month'?' on':'')+'" data-hm="month">Month</button></div></div>'
+ +'<div style="margin:12px 0 4px" class="hs">Closed: <b>'+(sel.cur.nn+sel.cur.nr)+'</b> ('+sel.cur.nn+' new, '+sel.cur.nr+' renewal) \u00b7 Value: <b>'+mny(sel.cur.val)+'</b></div>'
+ +(sel.rl.length?sel.rl.slice(0,6).map(r=>{const w=r.tg?Math.min(100,pc(r.t,r.tg)):pc(r.t,lbMax);return'<div class="hp"><span title="'+esc(r.name)+'">'+esc(r.name)+'</span><div class="hb"><i style="width:'+w+'%"></i></div><b>'+r.t+(r.tg?'/'+r.tg:'')+'</b></div>'}).join(''):'<div class="hs" style="margin-top:8px">No closed deals or reps for this period yet.</div>')+'</div>'
+ +'<div class="card"><div class="lbl">CLOSED DEALS \u00b7 '+(hmM==='month'?'LAST 6 MONTHS':'LAST 8 WEEKS')+'</div><div class="leg"><span><i style="background:'+WKN+'"></i>New</span><span><i style="background:'+WKR+'"></i>Renewal</span></div>'+wkBars(sel.trend)+'</div></div>'
+ +'<div class="hg2"><div class="card"><div class="ph"><div class="lbl" style="margin:0">PIPELINE BY STAGE</div><span class="hs">Win rate '+(won+cnt['Lost']?wr+'%':'\u2013')+'</span></div>'
+ +(CRM.length?ST.map(x=>'<div class="hp"><span>'+x+'</span><div class="hb"><i style="width:'+pc(cnt[x],mx)+'%;background:'+SC[x]+'"></i></div><b>'+cnt[x]+'</b></div>').join(''):'<div class="hs" style="margin-top:8px">No clients yet. Add them in the CRM tab.</div>')+'</div>'
+ +'<div class="card"><div class="ph"><div class="lbl" style="margin:0">FOLLOW-UPS DUE ('+due.length+')</div>'+(due.length?'<button class="chip s" data-go="crm">Open CRM</button>':'')+'</div><div style="margin-top:6px">'
+ +(due.length?due.slice(0,6).map(c=>{const dd=Math.round((new Date(today+'T12:00:00')-new Date(c.fu+'T12:00:00'))/864e5);return'<div class="fl" data-go="crm"><span><b>'+esc(c.name||'(no name)')+'</b> <span class="hs">'+esc(c.rep||'')+'</span></span><span class="hs '+(dd>0?'dn':'')+'">'+(dd>0?dd+' day'+(dd>1?'s':'')+' overdue':'today')+'</span></div>'}).join('')+(due.length>6?'<div class="hs" style="margin-top:6px">+ '+(due.length-6)+' more</div>':''):'<div class="hs">\u2705 No follow-ups due. Nice work.</div>')+'</div></div></div>'
+ +'<div class="hg2"><div class="card"><div class="ph"><div class="lbl" style="margin:0">ATTENDANCE TODAY</div><button class="chip s" data-go="att">Open</button></div>'
+ +(EMP.length?attBlock('Morning',A1)+attBlock('Afternoon',A2):'<div class="hs" style="margin-top:8px">No employees added yet. Add them in Daily Report \u2192 Attendance Report.</div>')+'</div>'
+ +'<div class="card"><div class="lbl">TODAY\u2019S CHECKLIST</div>'
+ +chk(P[0].tot>0,esc(P[0].name)+'\u2019s schedule is set ('+P[0].tot+' task'+(P[0].tot===1?'':'s')+')')
+ +chk(P[1].tot>0,esc(P[1].name)+'\u2019s schedule is set ('+P[1].tot+' task'+(P[1].tot===1?'':'s')+')')
+ +chk(tt>0&&td===tt,'All of today\u2019s tasks completed ('+td+'/'+tt+')')
+ +chk(!!aAny,'Morning attendance recorded')
+ +chk(rptDone,'Daily report written for today')
+ +chk(!due.length,due.length?due.length+' follow-up'+(due.length>1?'s':'')+' still due':'No follow-ups due')
+ +'<div class="row" style="margin-top:12px"><button class="b g" data-go="today">Daily tasks</button><button class="b g" data-go="report">Daily report</button><button class="b g" data-go="crm">CRM</button></div></div></div>';
+ }catch(e){el.innerHTML='<div class="card"><div class="lbl">HOME DASHBOARD</div><div class="sub">Could not build the dashboard: '+esc(e.message)+'</div></div>'}}
+window.homeRender=homeRender;
+$('#hm').addEventListener('click',e=>{const m=e.target.closest('[data-hm]');if(m){hmM=m.dataset.hm;homeRender();return}
+ if(e.target.closest('#hmr')){homeRender();return}
+ const g=e.target.closest('[data-go]');if(!g)return;const t=g.dataset.go;
+ if(t==='att'){document.querySelector('nav button[data-p=report]').click();const c=document.querySelector('#rtabs [data-v=a]');if(c)c.click();return}
+ const b=document.querySelector('nav button[data-p='+t+']');if(b)b.click()});
+setInterval(()=>{if(!$('#home').hidden&&!document.hidden)homeRender()},20000);
+window.addEventListener('focus',()=>{if(!$('#home').hidden)homeRender()});
+homeRender();
 })();
 </script>
 </body></html>
