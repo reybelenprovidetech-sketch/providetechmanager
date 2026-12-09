@@ -257,7 +257,7 @@ nav button[data-p=home]::before{content:'\1F3E0'}
 .gatelg{display:block;width:190px;max-width:62%;margin:0 auto 10px}
 :root[data-eff=dark] .gatelg{filter:invert(1)}
 @media(max-width:640px){.brandlg{height:54px;margin-right:8px}}
-nav button[data-p=iv]::before{content:'\1F4C5'}
+nav button[data-p=iv]::before{content:'\1F465'}
 #iv .ivt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
 #iv .hk{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:14px;padding:12px 14px;box-shadow:var(--sh)}
 #iv .hk .l{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;color:var(--mu)}
@@ -331,12 +331,66 @@ nav button[data-p=iv]::before{content:'\1F4C5'}
 #calw .cwt b{font-size:22px}
 #calw input[type=number]{width:74px;min-height:38px}
 </style>
+<style>
+#iv .pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;margin-right:6px;background:var(--bd);color:var(--tx)}
+#iv .pill.ok{background:#16a34a;color:#fff}#iv .pill.warn{background:#d97706;color:#fff}#iv .pill.bad{background:#dc2626;color:#fff}
+#iv .trb{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin:6px 0 3px;max-width:380px}
+#iv .trb i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+#iv .cntb{font-weight:800;opacity:.75;margin-left:2px}
+</style>
 <div class="gate" id="gate"><form class="card" id="gf" style="max-width:380px;width:100%;margin:0"><img class="gatelg" data-logo alt="ProvideTech BrandWave logo"><div class="ttl" style="text-align:center">Providetech Manager</div><div class="sub" style="margin-bottom:12px">Sign in to continue.</div><label class="sub" for="gu">Username<input class="in" id="gu" name="username" autocomplete="username" autocapitalize="off" spellcheck="false"></label><label class="sub" for="gn" style="display:block;margin-top:10px">Your name (shown in the activity log)<input class="in" id="gn" name="displayname" autocomplete="name" maxlength="40"></label><label class="sub" for="gp" style="display:block;margin-top:10px">Password<input class="in" id="gp" name="password" type="password" autocomplete="current-password"></label><label class="sub" for="gk" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="gk" checked style="width:auto;margin:0"> Keep me signed in on this device</label><div id="ge" class="sub" style="color:#dc2626;min-height:18px;margin:8px 0" role="alert"></div><button class="b" type="submit" style="width:100%">Sign in</button></form></div><div class="w" id="app" hidden>
 <div class="hero"><div style="display:flex;align-items:center;gap:6px"><img class="brandlg" data-logo alt="ProvideTech BrandWave logo"><div><h1>Providetech Manager</h1><div class="dtr"><div class="sub" id="dt"></div><button id="calb" type="button" class="calbtn" title="Open the calendar with cutoff days" aria-label="Open calendar">📅 Calendar</button></div><div class="synb" id="syn">Local only</div></div></div><div style="display:flex;gap:10px;align-items:center"><div id="clk"></div><button id="thb" title="Theme and background" style="border:0;border-radius:12px;padding:10px 12px;font-size:20px;cursor:pointer;background:rgba(255,255,255,.2)">🎨</button><button id="lgo" title="Sign out" style="border:0;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;cursor:pointer;background:rgba(255,255,255,.2);color:#fff">Sign out</button><span id="whoami" class="sub" style="color:#fff;opacity:.9"></span></div></div>
 <div class="card" id="thp" hidden style="margin-top:12px"><div class="lbl">MODE</div><div class="chips" id="thm"></div><div class="lbl" style="margin-top:12px">ACCENT COLORS (header, buttons, highlights)</div><div class="chips" id="tha"></div><div class="lbl" style="margin-top:12px">BACKGROUND COLOR</div><div class="chips" id="thc"></div><div class="lbl" style="margin-top:12px">DATA BACKUP / MOVE DATA</div><div class="chips"><button class="chip" id="bkx">Export all data</button><label class="chip" style="cursor:pointer">Import data<input type="file" id="bki" accept=".json,application/json" hidden></label></div><div class="sub" id="bkm" style="margin-top:6px">Use Export in your old copy, then Import here to move your data into the shared page.</div></div>
-<nav id="nav"><button data-p="home" class="on">Home</button><button data-p="today">Today</button><button data-p="crm">CRM</button><button data-p="iv">Interviews</button><button data-p="report">Daily Report</button><button data-p="activity" id="nav_act" hidden>Activity log</button></nav>
+<nav id="nav"><button data-p="home" class="on">Home</button><button data-p="today">Today</button><button data-p="crm">CRM</button><button data-p="iv">Employees</button><button data-p="report">Daily Report</button><button data-p="activity" id="nav_act" hidden>Activity log</button></nav>
 
 <section id="iv" hidden>
+<div class="chips" id="stnav" style="margin-bottom:14px"><button class="chip on" data-sub="emp" id="stn_e">👥 Employees</button><button class="chip" data-sub="tr" id="stn_t">🎓 Trainees</button><button class="chip" data-sub="iv" id="stn_i">📅 Interviews</button></div>
+<div class="ivt" id="sts"></div>
+
+<div id="stemp">
+<div class="card" id="sefc"><div class="ph"><div class="lbl" id="sefl" style="margin:0">ADD AN EMPLOYEE</div><button class="b g" id="seimp" type="button" hidden>Import from attendance sheet</button></div>
+<div class="ivf" style="margin-top:10px">
+<label class="sub">Employee name *<input class="in" id="sen" maxlength="60" autocomplete="off" placeholder="Full name"></label>
+<label class="sub">Position<input class="in" id="sep" maxlength="60" autocomplete="off" placeholder="Example: Sales Manager"></label>
+<label class="sub">Department / team<input class="in" id="sed" maxlength="60" autocomplete="off" placeholder="Example: Sales"></label>
+<label class="sub">Employment type<select class="in" id="set"><option value="">Not set</option><option>Regular</option><option>Probationary</option><option>Contractual</option><option>Part-time</option></select></label>
+<label class="sub">Date started<input class="in" id="ses" type="date"></label>
+<label class="sub">Phone<input class="in" id="seph" type="tel" maxlength="30" autocomplete="off" placeholder="09xx xxx xxxx"></label>
+<label class="sub">Email<input class="in" id="seem" type="email" maxlength="80" autocomplete="off" placeholder="name@email.com"></label>
+</div>
+<label class="sub" style="display:block;margin-top:10px">Notes<textarea class="in" id="sent" maxlength="500" style="min-height:56px" placeholder="Remarks"></textarea></label>
+<div class="row" style="align-items:center"><label class="sub" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="seat" checked style="min-width:0;flex:none"> Add to the attendance sheet</label></div>
+<div class="row" style="align-items:center"><button class="b" id="seadd" type="button">Add employee</button><button class="b g" id="secan" type="button" hidden>Cancel edit</button><span class="sub" id="sems" role="status"></span></div>
+<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">Add many at once</summary><div class="sub" style="margin:8px 0">One person per line. Type the position after a comma if you like, for example: Maria Santos, Sales Manager</div><textarea class="in" id="sebk" style="min-height:96px" placeholder="Maria Santos, Sales Manager&#10;Juan Cruz, Graphic Designer"></textarea><div class="row"><button class="b g" id="sebka" type="button">Add these names</button></div></details>
+</div>
+<div class="card"><div class="lbl">EMPLOYEE LIST</div>
+<div class="chips" id="sef" style="margin-bottom:10px"><button class="chip on" data-f="act">Active</button><button class="chip" data-f="res">Resigned</button><button class="chip" data-f="all">All</button></div>
+<div class="row" style="margin:0 0 4px"><input class="in" id="seq" placeholder="Search name, position or department" style="flex:1 1 220px"></div>
+<div id="selist"></div></div>
+</div>
+
+<div id="sttr" hidden>
+<div class="card" id="trfc"><div class="lbl" id="trfl">ADD A TRAINEE</div>
+<div class="ivf">
+<label class="sub">Trainee name *<input class="in" id="trn" maxlength="60" autocomplete="off" placeholder="Full name"></label>
+<label class="sub">Training for (role)<input class="in" id="trp" maxlength="60" autocomplete="off" placeholder="Example: Sales Representative"></label>
+<label class="sub">School / source<input class="in" id="trs" maxlength="80" autocomplete="off" placeholder="Example: University name"></label>
+<label class="sub">Date started *<input class="in" id="trsd" type="date"></label>
+<label class="sub">Date to finish *<input class="in" id="tred" type="date"></label>
+<label class="sub">Phone<input class="in" id="trph" type="tel" maxlength="30" autocomplete="off" placeholder="09xx xxx xxxx"></label>
+<label class="sub">Email<input class="in" id="trem" type="email" maxlength="80" autocomplete="off" placeholder="name@email.com"></label>
+</div>
+<div class="wkbar" style="margin-top:8px"><span class="sub">Quick end date from the start date:</span><button class="chip" type="button" data-qm="1">1 month</button><button class="chip" type="button" data-qm="2">2 months</button><button class="chip" type="button" data-qm="3">3 months</button><button class="chip" type="button" data-qm="6">6 months</button></div>
+<label class="sub" style="display:block;margin-top:10px">Notes<textarea class="in" id="trnt" maxlength="500" style="min-height:56px" placeholder="Remarks, supervisor, requirements"></textarea></label>
+<div class="row" style="align-items:center"><label class="sub" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="trat" checked style="min-width:0;flex:none"> Add to the attendance sheet</label></div>
+<div class="row" style="align-items:center"><button class="b" id="tradd" type="button">Add trainee</button><button class="b g" id="trcan" type="button" hidden>Cancel edit</button><span class="sub" id="trms" role="status"></span></div></div>
+<div class="card"><div class="lbl">TRAINEE LIST</div>
+<div class="chips" id="trf" style="margin-bottom:10px"><button class="chip on" data-f="act">Ongoing</button><button class="chip" data-f="fin">Finished</button><button class="chip" data-f="all">All</button></div>
+<div class="row" style="margin:0 0 4px"><input class="in" id="trq" placeholder="Search trainee, role or school" style="flex:1 1 220px"></div>
+<div id="trlist"></div></div>
+</div>
+
+<div id="ivpanel" hidden>
 <div class="ivt" id="ivs"></div>
 <div class="card" id="ivfc"><div class="lbl" id="ivfl">SCHEDULE AN APPLICANT INTERVIEW</div>
 <div class="ivf">
@@ -358,6 +412,7 @@ nav button[data-p=iv]::before{content:'\1F4C5'}
 <div class="chips" id="ivfilter" style="margin-bottom:10px"><button class="chip on" data-f="up">Upcoming</button><button class="chip" data-f="today">Today</button><button class="chip" data-f="week">This week</button><button class="chip" data-f="past">Past</button><button class="chip" data-f="all">All</button></div>
 <div class="row" style="margin:0 0 4px"><input class="in" id="ivq" placeholder="Search applicant, position or interviewer" style="flex:1 1 220px"><button class="b g" id="ivcp">Copy this list</button></div>
 <div id="ivlist"></div></div>
+</div>
 </section>
 <section id="home"><div id="hm"></div></section>
 <section id="today" hidden><div class="mon" id="mon" hidden>Monday: Team meeting at 11:00 AM.</div>
@@ -520,7 +575,7 @@ $('#sdi').onclick=async()=>{await logoReady();schedCanvas(1800,1800).toBlob(b=>s
 function sprev(){const v=$('#sprev');if(!v)return;const p=SPV==='p',w=p?620:900,h=p?877:900,c=schedCanvas(w,h);v.width=w;v.height=h;v.style.maxWidth=p?'520px':'100%';v.getContext('2d').drawImage(c,0,0)}
 document.querySelectorAll('#spv .chip').forEach(b=>b.onclick=()=>{SPV=b.dataset.pv;document.querySelectorAll('#spv .chip').forEach(z=>z.classList.toggle('on',z===b));sprev()});
 $('#sdp').onclick=async()=>{await logoReady();const c=schedCanvas(1240,1754);await saveFile('Today Schedule '+(PNV(1)?PNF(1)+' ':'')+today+'.pdf',mkPdf([{d:jb(c),w:c.width,h:c.height}]))};
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));['home','today','report','crm','iv','activity'].forEach(p=>$('#'+p).hidden=p!==b.dataset.p);if(b.dataset.p==='activity')actRender();if(b.dataset.p==='home')homeRender();if(b.dataset.p==='iv'&&window.ivRender)ivRender();if(b.dataset.p==='crm'){topbar();mode==='data'?table():mode==='week'?weekly():mode==='subs'?subs():crm()};if(b.dataset.p==='report')rep()});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));['home','today','report','crm','iv','activity'].forEach(p=>$('#'+p).hidden=p!==b.dataset.p);if(b.dataset.p==='activity')actRender();if(b.dataset.p==='home')homeRender();if(b.dataset.p==='iv'){if(window.ivRender)ivRender();if(window.stRender)stRender()}if(b.dataset.p==='crm'){topbar();mode==='data'?table():mode==='week'?weekly():mode==='subs'?subs():crm()};if(b.dataset.p==='report')rep()});
 function csv(t){const r=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'&&t[i+1]==='"'){f+='"';i++}else if(c==='"')q=false;else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);r.push(row);row=[];f=''}else f+=c}row.push(f);r.push(row);return r.filter(x=>x.some(y=>y.trim()))}
 const mon=new Date().toLocaleString('en-US',{month:'long',year:'numeric'});
 let W=ld('mgr_wb2',null);
@@ -761,13 +816,14 @@ draw();
 /* ===== SHARED DATA: everyone who opens this page sees the same data, live ===== */
 const LOC=k=>k==='mgr_theme'||k==='mgr_by',DEFER=new Set();
 const busy=sel=>{const a=document.activeElement;return !!(a&&a!==document.body&&a.closest&&a.closest(sel)&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))};
-const SELK=k=>k==='mgr_iv'?'#ivlist':/^mgr_(tasks2|day2)$/.test(k)?'#L_t2':/^mgr_pname/.test(k)?'#today':k==='mgr_tasks'||k==='mgr_day'?'#L_t':(k==='mgr_wb2'||k==='mgr_crm')?'#crm':'#report';
+const SELK=k=>k==='mgr_staff'?'#iv':k==='mgr_iv'?'#ivlist':/^mgr_(tasks2|day2)$/.test(k)?'#L_t2':/^mgr_pname/.test(k)?'#today':k==='mgr_tasks'||k==='mgr_day'?'#L_t':(k==='mgr_wb2'||k==='mgr_crm')?'#crm':'#report';
 function resync(k){if(busy(SELK(k))){DEFER.add(k);return}
 if(k==='mgr_tasks'){TK=ld(k,[]);TK.forEach(x=>{if(x.tm&&!x.te)x.te=addMin(x.tm,30)});draw()}
 else if(k==='mgr_day'){S=ld(k,S);if(S.date!==today)S={date:today,done:{},custom:[]};S.ip=S.ip||{};draw()}
 else if(k==='mgr_data'){D=ld(k,D)}
 else if(k==='mgr_wb2'||k==='mgr_crm'){if(k==='mgr_wb2'){const a=W.a,aa=W.sheets.map(x=>x.a);W=ld(k,W);W.a=Math.min(Math.max(a,0),W.sheets.length-1);W.sheets.forEach((x,i)=>{if(aa[i]!==undefined&&aa[i]<x.secs.length)x.a=aa[i]})}else CRM=ld(k,CRM);if(!$('#crm').hidden){topbar();mode==='data'?table():mode==='week'?weekly():mode==='subs'?subs():crm()}}
 else if(k==='mgr_iv'){if(window.__iv)__iv.reload()}
+else if(k==='mgr_staff'){if(window.__st)__st.reload()}
 else if(k==='mgr_hol'||k==='mgr_cut'){if(window.__cal)__cal.reload()}
 else if(/^mgr_(tasks2|day2|pname[12])$/.test(k)){if(window.__p2)window.__p2.reload(k)}
 else if(k==='mgr_emp'){EMP=ld(k,EMP);if(!$('#report').hidden)rep()}
@@ -865,7 +921,7 @@ el.innerHTML='<div class="lbl" style="margin-top:14px">NEW VS RENEWAL (% OF ROWS
 /* ===== ACTIVITY LOG ===== */
 let _ldb=null;const logDb=()=>_ldb||(_ldb=(async()=>{try{const cl=window.claude;return cl&&cl.use?await Promise.race([cl.use('db'),new Promise(r=>setTimeout(()=>r(null),10000))]):null}catch(e){return null}})());
 async function logEv(a,d,wait,who){const w=who||WHO;if(!w)return;const db=await logDb();const t=Date.now();if(!db){const F=window.__fb;if(F&&F.on()){const ev={t,u:w.n,r:w.r,a,d:String(d||'').slice(0,600)};try{const p=fetch(F.base()+'/log/'+t+'-'+Math.random().toString(36).slice(2,7)+'.json',{method:'PUT',body:JSON.stringify(ev)});if(wait)await Promise.race([p,new Promise(r=>setTimeout(r,2500))])}catch(e){}}return}try{const p=db.collection('log').doc(t+'-'+Math.random().toString(36).slice(2,7)).set({t,u:w.n,r:w.r,a,d:String(d||'').slice(0,600)});if(wait)await Promise.race([p,new Promise(r=>setTimeout(r,2500))]);else await p}catch(e){console.error('log',e)}}
-const KL={mgr_tasks:"Today's tasks",mgr_day:'Task status',mgr_crm:'CRM pipeline',mgr_wb2:'CRM sub sections',mgr_data:'Report data',mgr_emp:'Employee list',mgr_tnames:'Report table names',mgr_tasks2:'Person 2 tasks',mgr_day2:'Person 2 task status',mgr_pname1:'Person 1 name',mgr_pname2:'Person 2 name',mgr_reps:'Sales rep list',mgr_iv:'Interviews',mgr_hol:'Marked holidays',mgr_cut:'Cutoff day'};
+const KL={mgr_tasks:"Today's tasks",mgr_day:'Task status',mgr_crm:'CRM pipeline',mgr_wb2:'CRM sub sections',mgr_data:'Report data',mgr_emp:'Employee list',mgr_tnames:'Report table names',mgr_tasks2:'Person 2 tasks',mgr_day2:'Person 2 task status',mgr_pname1:'Person 1 name',mgr_pname2:'Person 2 name',mgr_reps:'Sales rep list',mgr_iv:'Interviews',mgr_hol:'Marked holidays',mgr_cut:'Cutoff day',mgr_staff:'Employees and trainees'};
 const J=x=>{try{return x==null?null:JSON.parse(x)}catch(e){return null}},nmOf=x=>String(x&&(x.t||x.name||x.n||x.id)||'item').slice(0,60);
 function sumArr(o,n){o=o||[];n=n||[];const idk=x=>x&&typeof x==='object'?x.id:x,om=new Map(o.map(x=>[idk(x),x])),nm=new Map(n.map(x=>[idk(x),x])),out=[];
 const add=n.filter(x=>!om.has(idk(x))),rem=o.filter(x=>!nm.has(idk(x)));
@@ -1358,7 +1414,7 @@ $('#syn').onclick=open;
 })();
 /* ===== UNDO FOR DELETES ===== */
 (()=>{
-const UK=/^(mgr_tasks|mgr_iv|mgr_tasks2|mgr_emp|mgr_crm|mgr_wb2|mgr_tnames|mgr_tbl_.+)$/;
+const UK=/^(mgr_tasks|mgr_staff|mgr_iv|mgr_tasks2|mgr_emp|mgr_crm|mgr_wb2|mgr_tnames|mgr_tbl_.+)$/;
 const cnt=x=>Array.isArray(x)?x.reduce((a,y)=>a+1+cnt(y),0):(x&&typeof x==='object'?Object.values(x).reduce((a,y)=>a+cnt(y),0):0);
 let pend={},tm=null,und=false;
 const el=document.createElement('div');el.id='undo';el.hidden=true;el.innerHTML='<span id="undot"></span><button class="b" id="undob">Undo</button>';document.body.append(el);
@@ -1489,7 +1545,8 @@ function homeRender(){const el=$('#hm');if(!el)return;try{
  const A1=attInfo(''),A2=attInfo('_pm'),aAny=EMP.length&&A1.has;
  let rptDone=false;try{rptDone=!!((ld('mgr_rep_'+today,{t:''})||{}).t||'').trim()}catch(e){}
  const lbMax=Math.max(1,...sel.rl.map(r=>r.t));
- const IVS=window.ivSummary?window.ivSummary():null,CAL=window.calSummary?window.calSummary():null;
+ const IVS=window.ivSummary?window.ivSummary():null,CAL=window.calSummary?window.calSummary():null,STF=window.staffSummary?window.staffSummary():null;
+ const trCard=STF&&STF.trn.length?'<div class="card"><div class="ph"><div class="lbl" style="margin:0">TRAINEES ('+STF.trn.length+')</div><button class="chip s" data-go="staff-tr">Open</button></div><div style="margin-top:6px">'+STF.trn.slice(0,6).map(x=>'<div class="fl" data-go="staff-tr"><span><b>'+esc(x.n)+'</b> <span class="hs">'+esc(x.pos||'')+'</span></span><span class="hs '+(x.late?'dn':'')+'">'+esc(x.txt)+'</span></div>').join('')+(STF.trn.length>6?'<div class="hs" style="margin-top:6px">+ '+(STF.trn.length-6)+' more</div>':'')+'</div></div>':'';
  const ivCard=IVS?'<div class="card"><div class="ph"><div class="lbl" style="margin:0">UPCOMING INTERVIEWS</div><button class="chip s" data-go="iv">Open</button></div><div style="margin-top:6px">'+(IVS.next.length?IVS.next.map(x=>'<div class="fl" data-go="iv"><span><b>'+esc(x.n)+'</b> <span class="hs">'+esc(x.pos)+'</span></span><span class="hs">'+esc(IVS.lab(x))+'</span></div>').join(''):'<div class="hs">No interviews scheduled yet.</div>')+(IVS.unconf?'<div class="hs" style="margin-top:8px">'+IVS.unconf+' still waiting for confirmation</div>':'')+'</div></div>':'';
  const wc=wk.cur.nn+wk.cur.nr,mc=mo.cur.nn+mo.cur.nr;
  const tile=(l,v,sub,go)=>'<div class="hk"'+(go?' data-go="'+go+'"':'')+'><span class="l">'+l+'</span><b>'+v+'</b>'+sub+'</div>';
@@ -1508,6 +1565,7 @@ function homeRender(){const el=$('#hm');if(!el)return;try{
  +tile('FOLLOW-UPS DUE',due.length,'<span class="hs '+(over?'dn':'')+'">'+(due.length?over+' overdue \u00b7 '+(due.length-over)+' today':'All clear')+'</span>','crm')
  +tile('ATTENDANCE TODAY',aAny?A1.P.length+A1.L.length+A1.H.length+' / '+EMP.length:'\u2013','<span class="hs">'+(aAny?'in \u00b7 '+A1.A.length+' absent \u00b7 '+A1.V.length+' leave':(EMP.length?'Not recorded yet':'No employees added'))+'</span>','att')
  +(IVS?tile('INTERVIEWS TODAY',IVS.today,'<span class="hs">'+IVS.week+' this week \u00b7 '+IVS.unconf+' to confirm</span>','iv'):'')
+ +(STF?tile('EMPLOYEES',STF.emp,'<span class="hs">'+STF.tr+' trainee'+(STF.tr===1?'':'s')+' ongoing'+(STF.ending?' \u00b7 '+STF.ending+' ending soon':'')+'</span>','staff'):'')
  +(CAL?tile('CUTOFF \u00b7 '+esc(CAL.label).toUpperCase(),CAL.wd+' <span class="hs">working days</span>','<span class="hs">'+CAL.left+' left \u00b7 weekends excluded</span>','cal'):'')
  +'</div>'
  +'<div class="hg2">'+pcard(P[0])+pcard(P[1])+'</div>'
@@ -1528,12 +1586,13 @@ function homeRender(){const el=$('#hm');if(!el)return;try{
  +chk(!!aAny,'Morning attendance recorded')
  +chk(rptDone,'Daily report written for today')
  +chk(!due.length,due.length?due.length+' follow-up'+(due.length>1?'s':'')+' still due':'No follow-ups due')
- +'<div class="row" style="margin-top:12px"><button class="b g" data-go="today">Daily tasks</button><button class="b g" data-go="report">Daily report</button><button class="b g" data-go="crm">CRM</button></div></div>'+ivCard+'</div>';
+ +'<div class="row" style="margin-top:12px"><button class="b g" data-go="today">Daily tasks</button><button class="b g" data-go="report">Daily report</button><button class="b g" data-go="crm">CRM</button></div></div>'+ivCard+trCard+'</div>';
  }catch(e){el.innerHTML='<div class="card"><div class="lbl">HOME DASHBOARD</div><div class="sub">Could not build the dashboard: '+esc(e.message)+'</div></div>'}}
 window.homeRender=homeRender;
 $('#hm').addEventListener('click',e=>{const m=e.target.closest('[data-hm]');if(m){hmM=m.dataset.hm;homeRender();return}
  if(e.target.closest('#hmr')){homeRender();return}
  const g=e.target.closest('[data-go]');if(!g)return;const t=g.dataset.go;
+ if(t==='iv'||t==='staff'||t==='staff-tr'){if(window.openStaff)openStaff(t==='iv'?'iv':t==='staff'?'emp':'tr');return}
  if(t==='cal'){if(window.openCal)openCal();return}
  if(t==='att'){document.querySelector('nav button[data-p=report]').click();const c=document.querySelector('#rtabs [data-v=a]');if(c)c.click();return}
  const b=document.querySelector('nav button[data-p='+t+']');if(b)b.click()});
@@ -1775,6 +1834,117 @@ function escK(e){if(e.key==='Escape'&&!$('#dlg'))closeCal()}
 window.openCal=()=>{closeCal();now0();cw=document.createElement('div');cw.id='calw';cw.innerHTML='<div class="cwc" role="dialog" aria-modal="true" aria-label="Calendar and cutoff days"><div class="cwh"><b>\ud83d\udcc5 Calendar and cutoff days</b><button class="b g" id="cwx0">\u2715 Close</button></div><div class="cwb"></div></div>';document.body.append(cw);cw.addEventListener('click',e=>{if(e.target===cw)closeCal()});cw.querySelector('#cwx0').onclick=closeCal;document.addEventListener('keydown',escK);render();cw.querySelector('#cwx0').focus()};
 $('#calb').onclick=openCal;
 window.__cal={reload(){HOL=new Set((ld('mgr_hol',[])||[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)));render();if(window.homeRender&&!$('#home').hidden)homeRender()}};
+if(window.homeRender&&!$('#home').hidden)homeRender();
+})();
+</script>
+
+<script>
+/* ===== EMPLOYEES SECTION: employees + trainees (the old Interviews section lives inside it as a sub-tab) ===== */
+(()=>{
+const KEY='mgr_staff';let ST=ld(KEY,[]);if(!Array.isArray(ST))ST=[];
+let sub='emp',fe='act',ft='act',eEd=null,tEd=null;
+try{sub=localStorage.getItem('ui_stsub')||'emp'}catch(e){}if(!['emp','tr','iv'].includes(sub))sub='emp';
+const save=()=>sv(KEY,ST),vv=q=>$(q).value.replace(/\s+/g,' ').trim();
+const mk=s=>new Date(s+'T12:00:00'),diff=(a,b)=>Math.round((mk(b)-mk(a))/864e5),addD=(s,n)=>{const d=mk(s);d.setDate(d.getDate()+n);return isoD(d)};
+const dShort=s=>s?mk(s).toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'}):'';
+const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+function wdays(a,b){const H=new Set(ld('mgr_hol',[])||[]);let n=0;const e=mk(b);for(const d=mk(a);d<=e;d.setDate(d.getDate()+1)){const w=d.getDay();if(w!==0&&w!==6&&!H.has(isoD(d)))n++}return n}
+function tenure(sd){if(!sd)return'';if(sd>today)return'Starts '+dShort(sd);const a=mk(sd),b=new Date();let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(b.getDate()<a.getDate())m--;if(m<1)return'Less than a month';const y=Math.floor(m/12),mo=m%12;return[y?pl(y,'yr'):'',mo?pl(mo,'mo'):''].filter(Boolean).join(' ')}
+const inEmp=n=>EMP.some(x=>x.toLowerCase()===n.toLowerCase());
+function toAtt(n){if(inEmp(n))return false;EMP.push(n);sv('mgr_emp',EMP);try{if(!$('#report').hidden)rep()}catch(e){}return true}
+const live=x=>x.st==='Ongoing'||x.st==='Extended';
+function trInfo(x){const t=today,total=diff(x.sd,x.ed)+1,el=Math.min(total,Math.max(0,diff(x.sd,t)+1));let txt,late=false;
+ if(t<x.sd)txt='Starts in '+pl(diff(t,x.sd),'day')+' ('+dShort(x.sd)+')';
+ else if(t>x.ed){txt='Ended '+pl(diff(x.ed,t),'day')+' ago';late=live(x)}
+ else{const left=diff(t,x.ed);txt='Day '+el+' of '+total+' \u00b7 '+(left?pl(left,'day')+' left':'last day')+' \u00b7 '+pl(wdays(t,x.ed),'working day')+' left'}
+ return{total,el,pct:Math.round(el/total*100),txt,late,wd:wdays(x.sd,x.ed)}}
+const E=()=>ST.filter(x=>x.ty==='E'),T=()=>ST.filter(x=>x.ty==='T');
+const srtT=a=>a.slice().sort((p,q)=>(live(q)-live(p))||p.ed.localeCompare(q.ed)||p.n.localeCompare(q.n));
+window.staffSummary=()=>{const tr=T().filter(live),trn=srtT(tr).map(x=>{const i=trInfo(x);return{n:x.n,pos:x.pos,late:i.late,txt:i.late?'Ended, update status':today<x.sd?'Starts '+dShort(x.sd):(x.ed===today?'Last day':pl(diff(today,x.ed),'day')+' left')}});
+ return{emp:E().filter(x=>x.st==='Active').length,tr:tr.length,trn,ending:tr.filter(x=>x.ed>=today&&diff(today,x.ed)<=14).length}};
+
+/* ---------- rendering ---------- */
+function rowE(x){const att=inEmp(x.n);
+ return'<div class="ivr'+(x.st!=='Active'?' x':'')+'" data-id="'+x.id+'"><div class="ivtm"><b>'+esc(x.sd?dShort(x.sd):'No date')+'</b><span>'+(x.sd?esc(tenure(x.sd)):'date started')+'</span></div>'
+ +'<div class="ivmn"><b>'+esc(x.n)+'</b> <span class="hs">'+esc([x.pos,x.dp].filter(Boolean).join(' \u00b7 '))+'</span><div>'+(x.et?'<span class="pill">'+esc(x.et)+'</span>':'')+(att?'<span class="pill ok">In attendance sheet</span>':'<button type="button" class="chip s" data-a="att" style="min-height:26px;padding:0 10px;font-size:11px">+ Add to attendance</button>')+'</div>'
+ +((x.ph||x.em)?'<div class="hs">'+[x.ph,x.em].filter(Boolean).map(esc).join(' \u00b7 ')+'</div>':'')+(x.tr?'<div class="hs">\ud83c\udf93 Trained '+esc(dShort(x.tr.s))+' to '+esc(dShort(x.tr.e))+'</div>':'')+(x.nt?'<div class="hs">\ud83d\udcdd '+esc(x.nt)+'</div>':'')+'</div>'
+ +'<div class="ivac"><select class="st ast '+(x.st==='Active'?'astP':'')+'" data-f="st" title="Status"><option'+(x.st==='Active'?' selected':'')+'>Active</option><option'+(x.st==='Resigned'?' selected':'')+'>Resigned</option></select><button class="ib" data-a="ed" title="Edit" aria-label="Edit">\u270e</button><button class="ib" data-a="del" title="Delete" aria-label="Delete">\u2715</button></div></div>'}
+const TSC={Ongoing:'astH',Extended:'astL',Completed:'astP',Dropped:'astA'};
+function rowT(x){const i=trInfo(x),att=inEmp(x.n);
+ return'<div class="ivr'+(!live(x)?' x':'')+(i.late?' late':'')+'" data-id="'+x.id+'"><div class="ivtm"><b>'+esc(dShort(x.sd))+'</b><span>to '+esc(dShort(x.ed))+'</span></div>'
+ +'<div class="ivmn"><b>'+esc(x.n)+'</b> <span class="hs">'+esc([x.pos,x.sc].filter(Boolean).join(' \u00b7 '))+'</span>'
+ +'<div class="trb" title="'+i.pct+'% of the training period"><i style="width:'+i.pct+'%"></i></div><div class="hs">'+esc(i.txt)+'</div><div class="hs">'+pl(i.total,'day')+' in total \u00b7 '+pl(i.wd,'working day')+' (Sat &amp; Sun not counted)</div>'
+ +'<div style="margin-top:4px">'+(att?'<span class="pill ok">In attendance sheet</span>':'<button type="button" class="chip s" data-a="att" style="min-height:26px;padding:0 10px;font-size:11px">+ Add to attendance</button>')+'</div>'
+ +((x.ph||x.em)?'<div class="hs">'+[x.ph,x.em].filter(Boolean).map(esc).join(' \u00b7 ')+'</div>':'')+(x.nt?'<div class="hs">\ud83d\udcdd '+esc(x.nt)+'</div>':'')
+ +(i.late?'<div class="hs dn"><b style="display:inline;font-size:12px">The training period has ended.</b> Please update the status.</div>':'')+'</div>'
+ +'<div class="ivac"><select class="st ast '+(TSC[x.st]||'')+'" data-f="st" title="Status">'+['Ongoing','Extended','Completed','Dropped'].map(o=>'<option'+(o===x.st?' selected':'')+'>'+o+'</option>').join('')+'</select><button class="ib" data-a="mke" title="Make this trainee an employee" aria-label="Make employee">\ud83c\udf93\u2192\ud83d\udc64</button><button class="ib" data-a="ed" title="Edit" aria-label="Edit">\u270e</button><button class="ib" data-a="del" title="Delete" aria-label="Delete">\u2715</button></div></div>'}
+function stRender(){
+ const e=E(),t=T(),ae=e.filter(x=>x.st==='Active'),lt=t.filter(live),end=lt.filter(x=>x.ed>=today&&diff(today,x.ed)<=14),upd=lt.filter(x=>x.ed<today),na=[...ae,...lt].filter(x=>!inEmp(x.n));
+ const tl=(l,b,sub)=>'<div class="hk"><span class="l">'+l+'</span><b>'+b+'</b><span class="hs">'+sub+'</span></div>';
+ $('#sts').innerHTML=tl('ACTIVE EMPLOYEES',ae.length,ae.length?(e.filter(x=>x.et==='Probationary'&&x.st==='Active').length+' probationary'):'Add your employees below')+tl('TRAINEES ONGOING',lt.length,end.length?pl(end.length,'trainee')+' finishing in 14 days':'None finishing soon')+tl('NEEDS UPDATE',upd.length,upd.length?'<span class="dn">Training ended, set the status</span>':'Nothing pending')+tl('NOT IN ATTENDANCE',na.length,na.length?'Active people missing from the sheet':'Everyone is on the sheet');
+ $('#stn_e').innerHTML='\ud83d\udc65 Employees <span class="cntb">'+ae.length+'</span>';$('#stn_t').innerHTML='\ud83c\udf93 Trainees <span class="cntb">'+lt.length+'</span>';
+ const q1=($('#seq').value||'').trim().toLowerCase(),q2=($('#trq').value||'').trim().toLowerCase();
+ const LE=e.filter(x=>fe==='all'||(fe==='act'?x.st==='Active':x.st!=='Active')).filter(x=>!q1||[x.n,x.pos,x.dp,x.ph,x.em].join(' ').toLowerCase().includes(q1)).sort((a,b)=>a.n.localeCompare(b.n));
+ $('#selist').innerHTML=LE.length?LE.map(rowE).join(''):'<div class="sub" style="padding:10px 0">'+(e.length?'No employees match this view.':'No employees yet. Fill in the form above, or open <b>Add many at once</b> to paste a list of names.')+'</div>';
+ const LT=srtT(t.filter(x=>ft==='all'||(ft==='act'?live(x):!live(x))).filter(x=>!q2||[x.n,x.pos,x.sc,x.ph,x.em].join(' ').toLowerCase().includes(q2)));
+ $('#trlist').innerHTML=LT.length?LT.map(rowT).join(''):'<div class="sub" style="padding:10px 0">'+(t.length?'No trainees match this view.':'No trainees yet. Fill in the form above with their start date and the date to finish.')+'</div>';
+ document.querySelectorAll('#sef .chip').forEach(b=>b.classList.toggle('on',b.dataset.f===fe));document.querySelectorAll('#trf .chip').forEach(b=>b.classList.toggle('on',b.dataset.f===ft));
+ const miss=EMP.filter(n=>!e.some(x=>x.n.toLowerCase()===n.toLowerCase()));$('#seimp').hidden=!miss.length;$('#seimp').textContent='Import '+miss.length+' from attendance sheet'}
+function setSub(k){sub=k;try{localStorage.setItem('ui_stsub',k)}catch(e){}
+ $('#stemp').hidden=k!=='emp';$('#sttr').hidden=k!=='tr';$('#ivpanel').hidden=k!=='iv';$('#sts').hidden=k==='iv';
+ document.querySelectorAll('#stnav .chip').forEach(b=>b.classList.toggle('on',b.dataset.sub===k));if(k==='iv'&&window.ivRender)ivRender();stRender()}
+window.openStaff=k=>{document.querySelector('nav button[data-p=iv]').click();setSub(k||'emp')};
+$('#stnav').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b)setSub(b.dataset.sub)});
+
+/* ---------- employee form ---------- */
+const flash=(id,t)=>{const el=$(id);el.textContent=t;clearTimeout(el._t);el._t=setTimeout(()=>el.textContent='',4000)};
+function clearE(){['#sen','#sep','#sed','#ses','#seph','#seem','#sent'].forEach(q=>$(q).value='');$('#set').value='';$('#seat').checked=true;eEd=null;$('#sefl').textContent='ADD AN EMPLOYEE';$('#seadd').textContent='Add employee';$('#secan').hidden=true}
+async function saveE(){const n=vv('#sen');if(!n){say('Please type the employee name.');$('#sen').focus();return}
+ const old=eEd?ST.find(x=>x.id===eEd):null;
+ if(!old&&E().some(x=>x.n.toLowerCase()===n.toLowerCase())&&!await ask(n+' is already on the employee list. Add anyway?',{yes:'Add anyway',no:'Go back'}))return;
+ const rec={id:old?old.id:'st_'+Date.now(),ty:'E',n,pos:vv('#sep'),dp:vv('#sed'),et:$('#set').value,sd:$('#ses').value,ph:vv('#seph'),em:vv('#seem'),nt:$('#sent').value.trim(),st:old?old.st:'Active',tr:old?old.tr:undefined};
+ if(old)ST[ST.indexOf(old)]=rec;else ST.push(rec);const a=$('#seat').checked&&toAtt(n);save();clearE();fe=rec.st==='Active'?'act':'all';stRender();
+ flash('#sems','\u2713 '+(old?'Saved changes to ':'Added ')+n+(a?' and added to the attendance sheet':''));$('#sen').focus()}
+$('#seadd').onclick=saveE;$('#secan').onclick=()=>{clearE()};
+['#sen','#sep','#sed','#seph','#seem'].forEach(q=>$(q).addEventListener('keydown',e=>{if(e.key==='Enter')saveE()}));
+$('#sebka').onclick=()=>{const lines=$('#sebk').value.split(/\n/).map(l=>l.trim()).filter(Boolean);if(!lines.length){say('Type or paste at least one name first.');return}
+ let add=0,skip=0,att=0;lines.forEach(l=>{const i=l.indexOf(','),n=(i<0?l:l.slice(0,i)).replace(/\s+/g,' ').trim(),pos=i<0?'':l.slice(i+1).replace(/\s+/g,' ').trim();if(!n)return;if(E().some(x=>x.n.toLowerCase()===n.toLowerCase())){skip++;return}ST.push({id:'st_'+Date.now()+'_'+add,ty:'E',n,pos,dp:'',et:'',sd:'',ph:'',em:'',nt:'',st:'Active'});add++;if($('#seat').checked&&toAtt(n))att++});
+ save();$('#sebk').value='';fe='act';stRender();say(pl(add,'employee')+' added'+(skip?'. '+pl(skip,'name')+' skipped because they are already on the list':'')+(att?'. '+att+' added to the attendance sheet':'')+'.')};
+$('#seimp').onclick=async()=>{const miss=EMP.filter(n=>!E().some(x=>x.n.toLowerCase()===n.toLowerCase()));if(!miss.length)return;if(!await ask('Add '+pl(miss.length,'name')+' from the attendance sheet to the employee list?\n\n'+miss.join(', '),{yes:'Add them',no:'Cancel'}))return;
+ miss.forEach((n,i)=>ST.push({id:'st_'+Date.now()+'_'+i,ty:'E',n,pos:'',dp:'',et:'',sd:'',ph:'',em:'',nt:'',st:'Active'}));save();fe='act';stRender()};
+$('#sef').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){fe=b.dataset.f;stRender()}});$('#seq').addEventListener('input',stRender);
+
+/* ---------- trainee form ---------- */
+function clearT(){['#trn','#trp','#trs','#trsd','#tred','#trph','#trem','#trnt'].forEach(q=>$(q).value='');$('#trat').checked=true;tEd=null;$('#trfl').textContent='ADD A TRAINEE';$('#tradd').textContent='Add trainee';$('#trcan').hidden=true}
+async function saveT(){const n=vv('#trn'),sd=$('#trsd').value,ed=$('#tred').value;
+ if(!n){say('Please type the trainee name.');$('#trn').focus();return}
+ if(!sd||!ed){say('Please choose the date started and the date to finish.');return}
+ if(ed<sd){say('The date to finish cannot be before the date started.');return}
+ const old=tEd?ST.find(x=>x.id===tEd):null;
+ if(!old&&T().some(x=>x.n.toLowerCase()===n.toLowerCase()&&live(x))&&!await ask(n+' is already an ongoing trainee. Add anyway?',{yes:'Add anyway',no:'Go back'}))return;
+ const rec={id:old?old.id:'st_'+Date.now(),ty:'T',n,pos:vv('#trp'),sc:vv('#trs'),sd,ed,ph:vv('#trph'),em:vv('#trem'),nt:$('#trnt').value.trim(),st:old?old.st:'Ongoing'};
+ if(old)ST[ST.indexOf(old)]=rec;else ST.push(rec);const a=$('#trat').checked&&toAtt(n);save();clearT();ft=live(rec)?'act':'all';stRender();
+ flash('#trms','\u2713 '+(old?'Saved changes to ':'Added ')+n+(a?' and added to the attendance sheet':''));$('#trn').focus()}
+$('#tradd').onclick=saveT;$('#trcan').onclick=()=>{clearT()};
+['#trn','#trp','#trs','#trph','#trem'].forEach(q=>$(q).addEventListener('keydown',e=>{if(e.key==='Enter')saveT()}));
+document.querySelectorAll('[data-qm]').forEach(b=>b.onclick=()=>{const s=$('#trsd').value;if(!s){say('Choose the date started first.');return}const n=+b.dataset.qm,d=mk(s),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));d.setDate(d.getDate()-1);$('#tred').value=isoD(d)});
+$('#trf').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){ft=b.dataset.f;stRender()}});$('#trq').addEventListener('input',stRender);
+
+/* ---------- row actions ---------- */
+async function rowAct(e){const r=e.target.closest('.ivr');if(!r)return;const x=ST.find(y=>y.id===r.dataset.id);if(!x)return;
+ const sel=e.target.closest('select[data-f]');if(sel&&e.type==='change'){x.st=sel.value;save();stRender();return}
+ if(e.type!=='click')return;const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='att'){toAtt(x.n);stRender();return}
+ if(a==='del'){if(await ask('Delete '+x.n+' from the '+(x.ty==='E'?'employee':'trainee')+' list?\n\nThis does not remove them from the attendance sheet.',{yes:'Delete',no:'Keep'})){ST=ST.filter(y=>y.id!==x.id);if(eEd===x.id)clearE();if(tEd===x.id)clearT();save();stRender()}return}
+ if(a==='mke'){if(!await ask('Move '+x.n+' to the employee list?\n\nThe date hired is set to today. You can change it with the edit button.',{yes:'Make employee',no:'Cancel'}))return;
+  x.tr={s:x.sd,e:x.ed};x.ty='E';x.st='Active';x.sd=today;x.et='';x.dp='';delete x.ed;delete x.sc;save();fe='act';stRender();setSub('emp');return}
+ if(a==='ed'){if(x.ty==='E'){eEd=x.id;$('#sen').value=x.n;$('#sep').value=x.pos||'';$('#sed').value=x.dp||'';$('#set').value=x.et||'';$('#ses').value=x.sd||'';$('#seph').value=x.ph||'';$('#seem').value=x.em||'';$('#sent').value=x.nt||'';$('#seat').checked=inEmp(x.n);$('#sefl').textContent='EDIT EMPLOYEE';$('#seadd').textContent='Save changes';$('#secan').hidden=false;$('#sefc').scrollIntoView({behavior:'smooth',block:'start'})}
+  else{tEd=x.id;$('#trn').value=x.n;$('#trp').value=x.pos||'';$('#trs').value=x.sc||'';$('#trsd').value=x.sd;$('#tred').value=x.ed;$('#trph').value=x.ph||'';$('#trem').value=x.em||'';$('#trnt').value=x.nt||'';$('#trat').checked=inEmp(x.n);$('#trfl').textContent='EDIT TRAINEE';$('#tradd').textContent='Save changes';$('#trcan').hidden=false;$('#trfc').scrollIntoView({behavior:'smooth',block:'start'})}}}
+['#selist','#trlist'].forEach(q=>{$(q).addEventListener('click',rowAct);$(q).addEventListener('change',rowAct)});
+
+window.__st={reload(){ST=ld(KEY,[]);if(!Array.isArray(ST))ST=[];stRender();if(!$('#home').hidden&&window.homeRender)homeRender()}};
+setInterval(()=>{if(!$('#iv').hidden&&!document.hidden&&!document.activeElement.closest('#sefc,#trfc'))stRender()},60000);
+setSub(sub);
 if(window.homeRender&&!$('#home').hidden)homeRender();
 })();
 </script>
