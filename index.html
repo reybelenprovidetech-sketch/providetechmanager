@@ -295,8 +295,44 @@ nav button[data-p=iv]::before{content:'\1F4C5'}
 #cv table{font-size:calc(13px*var(--cfs,1))}
 #cv th{font-size:calc(11px*var(--cfs,1))}
 </style>
+<style>
+#dt{font-size:calc(13px*var(--dts,1.35));font-weight:600;line-height:1.3}
+.dtr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px}
+.calbtn{border:0;border-radius:12px;padding:6px 12px;min-height:36px;font-size:13px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.22);color:#fff}
+.calbtn:hover{background:rgba(255,255,255,.34)}
+:root[data-syn=hide] #sav{display:none!important}
+:root[data-syn=hide] #syn:not(.prob){display:none!important}
+#calw{position:fixed;inset:0;z-index:150;background:rgba(5,8,15,.72);display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow:auto}
+#calw .cwc{background:var(--card);border:1px solid var(--bd);border-radius:16px;width:min(640px,100%);box-shadow:var(--sh);padding:14px 16px 16px;color:var(--tx);margin:auto 0}
+#calw .cwh{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+#calw .cwh b{font-size:17px}
+#calw .cwn{display:flex;align-items:center;gap:8px;margin:12px 0 8px}
+#calw .cwn b{flex:1;text-align:center;font-size:19px}
+#calw .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#calw .cgh{font-size:11px;font-weight:700;color:var(--mu);text-align:center;padding:4px 0;letter-spacing:.05em}
+#calw .cc{aspect-ratio:1/.8;min-height:42px;border-radius:10px;border:1px solid var(--bd);color:var(--tx);font-size:15px;font-weight:700;position:relative;display:flex;align-items:center;justify-content:center;padding:0;font-family:inherit;background:var(--card)}
+#calw button.cc{cursor:pointer}
+#calw .cc.cem{border:0;background:none}
+#calw .cc.cba{background:color-mix(in srgb,var(--ac) 14%,var(--card))}
+#calw .cc.cbb{background:color-mix(in srgb,var(--ac2) 34%,var(--card))}
+#calw .cc.cwe{color:var(--mu);font-weight:500;border-style:dashed}
+#calw .cc.cho{background:color-mix(in srgb,#dc2626 26%,var(--card))}
+#calw .cc.cho i{position:absolute;top:2px;right:5px;font-size:9px;font-style:normal;font-weight:800;color:#b91c1c}
+:root[data-eff=dark] #calw .cc.cho i{color:#fca5a5}
+#calw .cc.ctd{outline:2px solid var(--act,var(--ac));outline-offset:1px}
+#calw .sm{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:14px}
+#calw .sc2{border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+#calw .sc2 .l{font-size:11px;font-weight:700;letter-spacing:.07em;color:var(--mu);display:flex;align-items:center;gap:6px}
+#calw .sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--bd)}
+#calw .sc2 .big{font-size:30px;font-weight:800;line-height:1.2;color:var(--tx)}
+#calw .sc2 .big small{font-size:14px;font-weight:600;color:var(--mu)}
+#calw .hs{font-size:12px;color:var(--mu)}
+#calw .cwt{margin-top:12px;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;font-size:14px}
+#calw .cwt b{font-size:22px}
+#calw input[type=number]{width:74px;min-height:38px}
+</style>
 <div class="gate" id="gate"><form class="card" id="gf" style="max-width:380px;width:100%;margin:0"><img class="gatelg" data-logo alt="ProvideTech BrandWave logo"><div class="ttl" style="text-align:center">Providetech Manager</div><div class="sub" style="margin-bottom:12px">Sign in to continue.</div><label class="sub" for="gu">Username<input class="in" id="gu" name="username" autocomplete="username" autocapitalize="off" spellcheck="false"></label><label class="sub" for="gn" style="display:block;margin-top:10px">Your name (shown in the activity log)<input class="in" id="gn" name="displayname" autocomplete="name" maxlength="40"></label><label class="sub" for="gp" style="display:block;margin-top:10px">Password<input class="in" id="gp" name="password" type="password" autocomplete="current-password"></label><label class="sub" for="gk" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="gk" checked style="width:auto;margin:0"> Keep me signed in on this device</label><div id="ge" class="sub" style="color:#dc2626;min-height:18px;margin:8px 0" role="alert"></div><button class="b" type="submit" style="width:100%">Sign in</button></form></div><div class="w" id="app" hidden>
-<div class="hero"><div style="display:flex;align-items:center;gap:6px"><img class="brandlg" data-logo alt="ProvideTech BrandWave logo"><div><h1>Providetech Manager</h1><div class="sub" id="dt"></div><div class="synb" id="syn">Local only</div></div></div><div style="display:flex;gap:10px;align-items:center"><div id="clk"></div><button id="thb" title="Theme and background" style="border:0;border-radius:12px;padding:10px 12px;font-size:20px;cursor:pointer;background:rgba(255,255,255,.2)">🎨</button><button id="lgo" title="Sign out" style="border:0;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;cursor:pointer;background:rgba(255,255,255,.2);color:#fff">Sign out</button><span id="whoami" class="sub" style="color:#fff;opacity:.9"></span></div></div>
+<div class="hero"><div style="display:flex;align-items:center;gap:6px"><img class="brandlg" data-logo alt="ProvideTech BrandWave logo"><div><h1>Providetech Manager</h1><div class="dtr"><div class="sub" id="dt"></div><button id="calb" type="button" class="calbtn" title="Open the calendar with cutoff days" aria-label="Open calendar">📅 Calendar</button></div><div class="synb" id="syn">Local only</div></div></div><div style="display:flex;gap:10px;align-items:center"><div id="clk"></div><button id="thb" title="Theme and background" style="border:0;border-radius:12px;padding:10px 12px;font-size:20px;cursor:pointer;background:rgba(255,255,255,.2)">🎨</button><button id="lgo" title="Sign out" style="border:0;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;cursor:pointer;background:rgba(255,255,255,.2);color:#fff">Sign out</button><span id="whoami" class="sub" style="color:#fff;opacity:.9"></span></div></div>
 <div class="card" id="thp" hidden style="margin-top:12px"><div class="lbl">MODE</div><div class="chips" id="thm"></div><div class="lbl" style="margin-top:12px">ACCENT COLORS (header, buttons, highlights)</div><div class="chips" id="tha"></div><div class="lbl" style="margin-top:12px">BACKGROUND COLOR</div><div class="chips" id="thc"></div><div class="lbl" style="margin-top:12px">DATA BACKUP / MOVE DATA</div><div class="chips"><button class="chip" id="bkx">Export all data</button><label class="chip" style="cursor:pointer">Import data<input type="file" id="bki" accept=".json,application/json" hidden></label></div><div class="sub" id="bkm" style="margin-top:6px">Use Export in your old copy, then Import here to move your data into the shared page.</div></div>
 <nav id="nav"><button data-p="home" class="on">Home</button><button data-p="today">Today</button><button data-p="crm">CRM</button><button data-p="iv">Interviews</button><button data-p="report">Daily Report</button><button data-p="activity" id="nav_act" hidden>Activity log</button></nav>
 
@@ -732,6 +768,7 @@ else if(k==='mgr_day'){S=ld(k,S);if(S.date!==today)S={date:today,done:{},custom:
 else if(k==='mgr_data'){D=ld(k,D)}
 else if(k==='mgr_wb2'||k==='mgr_crm'){if(k==='mgr_wb2'){const a=W.a,aa=W.sheets.map(x=>x.a);W=ld(k,W);W.a=Math.min(Math.max(a,0),W.sheets.length-1);W.sheets.forEach((x,i)=>{if(aa[i]!==undefined&&aa[i]<x.secs.length)x.a=aa[i]})}else CRM=ld(k,CRM);if(!$('#crm').hidden){topbar();mode==='data'?table():mode==='week'?weekly():mode==='subs'?subs():crm()}}
 else if(k==='mgr_iv'){if(window.__iv)__iv.reload()}
+else if(k==='mgr_hol'||k==='mgr_cut'){if(window.__cal)__cal.reload()}
 else if(/^mgr_(tasks2|day2|pname[12])$/.test(k)){if(window.__p2)window.__p2.reload(k)}
 else if(k==='mgr_emp'){EMP=ld(k,EMP);if(!$('#report').hidden)rep()}
 else if(/^mgr_(att|rep|tbl)_|^mgr_tnames$/.test(k)){if(!$('#report').hidden){if(k==='mgr_rep_'+rdCur)$('#ro').value=(ld(k,{t:''})||{}).t||'';tdraw();rep()}}}
@@ -828,7 +865,7 @@ el.innerHTML='<div class="lbl" style="margin-top:14px">NEW VS RENEWAL (% OF ROWS
 /* ===== ACTIVITY LOG ===== */
 let _ldb=null;const logDb=()=>_ldb||(_ldb=(async()=>{try{const cl=window.claude;return cl&&cl.use?await Promise.race([cl.use('db'),new Promise(r=>setTimeout(()=>r(null),10000))]):null}catch(e){return null}})());
 async function logEv(a,d,wait,who){const w=who||WHO;if(!w)return;const db=await logDb();const t=Date.now();if(!db){const F=window.__fb;if(F&&F.on()){const ev={t,u:w.n,r:w.r,a,d:String(d||'').slice(0,600)};try{const p=fetch(F.base()+'/log/'+t+'-'+Math.random().toString(36).slice(2,7)+'.json',{method:'PUT',body:JSON.stringify(ev)});if(wait)await Promise.race([p,new Promise(r=>setTimeout(r,2500))])}catch(e){}}return}try{const p=db.collection('log').doc(t+'-'+Math.random().toString(36).slice(2,7)).set({t,u:w.n,r:w.r,a,d:String(d||'').slice(0,600)});if(wait)await Promise.race([p,new Promise(r=>setTimeout(r,2500))]);else await p}catch(e){console.error('log',e)}}
-const KL={mgr_tasks:"Today's tasks",mgr_day:'Task status',mgr_crm:'CRM pipeline',mgr_wb2:'CRM sub sections',mgr_data:'Report data',mgr_emp:'Employee list',mgr_tnames:'Report table names',mgr_tasks2:'Person 2 tasks',mgr_day2:'Person 2 task status',mgr_pname1:'Person 1 name',mgr_pname2:'Person 2 name',mgr_reps:'Sales rep list',mgr_iv:'Interviews'};
+const KL={mgr_tasks:"Today's tasks",mgr_day:'Task status',mgr_crm:'CRM pipeline',mgr_wb2:'CRM sub sections',mgr_data:'Report data',mgr_emp:'Employee list',mgr_tnames:'Report table names',mgr_tasks2:'Person 2 tasks',mgr_day2:'Person 2 task status',mgr_pname1:'Person 1 name',mgr_pname2:'Person 2 name',mgr_reps:'Sales rep list',mgr_iv:'Interviews',mgr_hol:'Marked holidays',mgr_cut:'Cutoff day'};
 const J=x=>{try{return x==null?null:JSON.parse(x)}catch(e){return null}},nmOf=x=>String(x&&(x.t||x.name||x.n||x.id)||'item').slice(0,60);
 function sumArr(o,n){o=o||[];n=n||[];const idk=x=>x&&typeof x==='object'?x.id:x,om=new Map(o.map(x=>[idk(x),x])),nm=new Map(n.map(x=>[idk(x),x])),out=[];
 const add=n.filter(x=>!om.has(idk(x))),rem=o.filter(x=>!nm.has(idk(x)));
@@ -1452,7 +1489,7 @@ function homeRender(){const el=$('#hm');if(!el)return;try{
  const A1=attInfo(''),A2=attInfo('_pm'),aAny=EMP.length&&A1.has;
  let rptDone=false;try{rptDone=!!((ld('mgr_rep_'+today,{t:''})||{}).t||'').trim()}catch(e){}
  const lbMax=Math.max(1,...sel.rl.map(r=>r.t));
- const IVS=window.ivSummary?window.ivSummary():null;
+ const IVS=window.ivSummary?window.ivSummary():null,CAL=window.calSummary?window.calSummary():null;
  const ivCard=IVS?'<div class="card"><div class="ph"><div class="lbl" style="margin:0">UPCOMING INTERVIEWS</div><button class="chip s" data-go="iv">Open</button></div><div style="margin-top:6px">'+(IVS.next.length?IVS.next.map(x=>'<div class="fl" data-go="iv"><span><b>'+esc(x.n)+'</b> <span class="hs">'+esc(x.pos)+'</span></span><span class="hs">'+esc(IVS.lab(x))+'</span></div>').join(''):'<div class="hs">No interviews scheduled yet.</div>')+(IVS.unconf?'<div class="hs" style="margin-top:8px">'+IVS.unconf+' still waiting for confirmation</div>':'')+'</div></div>':'';
  const wc=wk.cur.nn+wk.cur.nr,mc=mo.cur.nn+mo.cur.nr;
  const tile=(l,v,sub,go)=>'<div class="hk"'+(go?' data-go="'+go+'"':'')+'><span class="l">'+l+'</span><b>'+v+'</b>'+sub+'</div>';
@@ -1471,6 +1508,7 @@ function homeRender(){const el=$('#hm');if(!el)return;try{
  +tile('FOLLOW-UPS DUE',due.length,'<span class="hs '+(over?'dn':'')+'">'+(due.length?over+' overdue \u00b7 '+(due.length-over)+' today':'All clear')+'</span>','crm')
  +tile('ATTENDANCE TODAY',aAny?A1.P.length+A1.L.length+A1.H.length+' / '+EMP.length:'\u2013','<span class="hs">'+(aAny?'in \u00b7 '+A1.A.length+' absent \u00b7 '+A1.V.length+' leave':(EMP.length?'Not recorded yet':'No employees added'))+'</span>','att')
  +(IVS?tile('INTERVIEWS TODAY',IVS.today,'<span class="hs">'+IVS.week+' this week \u00b7 '+IVS.unconf+' to confirm</span>','iv'):'')
+ +(CAL?tile('CUTOFF \u00b7 '+esc(CAL.label).toUpperCase(),CAL.wd+' <span class="hs">working days</span>','<span class="hs">'+CAL.left+' left \u00b7 weekends excluded</span>','cal'):'')
  +'</div>'
  +'<div class="hg2">'+pcard(P[0])+pcard(P[1])+'</div>'
  +'<div class="hg2"><div class="card"><div class="ph"><div class="lbl" style="margin:0">SALES \u00b7 '+(hmM==='month'?'THIS MONTH':'THIS WEEK')+' ('+esc(sel.rng)+')</div><div class="chips" style="margin:0"><button class="chip s'+(hmM==='week'?' on':'')+'" data-hm="week">Week</button><button class="chip s'+(hmM==='month'?' on':'')+'" data-hm="month">Month</button></div></div>'
@@ -1496,6 +1534,7 @@ window.homeRender=homeRender;
 $('#hm').addEventListener('click',e=>{const m=e.target.closest('[data-hm]');if(m){hmM=m.dataset.hm;homeRender();return}
  if(e.target.closest('#hmr')){homeRender();return}
  const g=e.target.closest('[data-go]');if(!g)return;const t=g.dataset.go;
+ if(t==='cal'){if(window.openCal)openCal();return}
  if(t==='att'){document.querySelector('nav button[data-p=report]').click();const c=document.querySelector('#rtabs [data-v=a]');if(c)c.click();return}
  const b=document.querySelector('nav button[data-p='+t+']');if(b)b.click()});
 setInterval(()=>{if(!$('#home').hidden&&!document.hidden)homeRender()},20000);
@@ -1682,6 +1721,61 @@ const ap=()=>{$('#cv').style.setProperty('--cfs',String(v/100));$('#fsr').value=
 const set=n=>{v=Math.min(MX,Math.max(MN,Math.round(n/5)*5));ap();try{localStorage.setItem(K,String(v))}catch(e){}};
 $('#fsm').onclick=()=>set(v-10);$('#fsp').onclick=()=>set(v+10);$('#fsr').oninput=e=>set(+e.target.value);$('#fs0').onclick=()=>set(100);
 ap();
+})();
+</script>
+
+<script>
+/* ===== HEADER: hide sync badges, date size, CALENDAR with cutoff working days ===== */
+(()=>{
+const r=document.documentElement;
+/* --- sync badges: hidden by default, but a real problem still shows --- */
+let sm='hide';try{sm=localStorage.getItem('ui_syn')==='show'?'show':'hide'}catch(e){}
+const syn=$('#syn'),PROB=/problem|stopped|out of date|storage|full|failed|error|view only/i,chk=()=>syn.classList.toggle('prob',PROB.test(syn.textContent||''));
+new MutationObserver(chk).observe(syn,{childList:true,characterData:true,subtree:true});chk();
+const apSyn=()=>{r.dataset.syn=sm;document.querySelectorAll('[data-synm]').forEach(b=>b.classList.toggle('on',b.dataset.synm===sm))};
+/* --- date text size --- */
+let ds=135;try{const n=+localStorage.getItem('ui_dts');if(n>=80&&n<=250)ds=n}catch(e){}
+const apDs=()=>{r.style.setProperty('--dts',String(ds/100));const a=$('#dsr');if(a)a.value=ds;const b=$('#dsv');if(b)b.textContent=ds+'%'};
+const setDs=n=>{ds=Math.min(250,Math.max(80,Math.round(n/5)*5));apDs();try{localStorage.setItem('ui_dts',String(ds))}catch(e){}};
+/* --- controls inside the theme panel --- */
+$('#thp').insertAdjacentHTML('beforeend','<div class="lbl" style="margin-top:12px">HEADER</div><div class="wkbar"><span class="sub">Sync status text:</span><button class="chip s" data-synm="hide">Hide</button><button class="chip s" data-synm="show">Show</button><button class="chip s" id="synset">Cloud sync settings</button></div><div class="sub" style="margin-top:4px">When hidden, the header only shows sync text if there is a problem.</div><div class="wkbar" style="margin-top:10px"><span class="sub">Date text size:</span><button class="b g" id="dsm" title="Smaller date text" aria-label="Smaller date text">A\u2212</button><input type="range" id="dsr" min="80" max="250" step="5" value="135" aria-label="Date text size" style="flex:1 1 140px;max-width:240px;min-height:0;padding:0;border:0;background:transparent"><button class="b g" id="dsp" title="Bigger date text" aria-label="Bigger date text">A+</button><b id="dsv" style="min-width:48px">135%</b><button class="chip" id="ds0">Reset</button></div>');
+document.querySelectorAll('[data-synm]').forEach(b=>b.onclick=()=>{sm=b.dataset.synm;apSyn();try{localStorage.setItem('ui_syn',sm)}catch(e){}});
+$('#synset').onclick=()=>syn.click();
+$('#dsm').onclick=()=>setDs(ds-10);$('#dsp').onclick=()=>setDs(ds+10);$('#dsr').oninput=e=>setDs(+e.target.value);$('#ds0').onclick=()=>setDs(135);
+apSyn();apDs();
+
+/* --- calendar --- */
+let HOL=new Set((ld('mgr_hol',[])||[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x))),CUT=0;
+const cutDay=()=>{const n=+ld('mgr_cut',15);return n>=1&&n<=27?Math.round(n):15};
+const ymd=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+const MN=(y,m)=>new Date(y,m,1).toLocaleDateString('en-PH',{month:'long',year:'numeric'}),MS=(y,m)=>new Date(y,m,1).toLocaleDateString('en-PH',{month:'short'});
+function calc(y,m,a,b){let wd=0,we=0,ho=0;for(let d=a;d<=b;d++){const w=new Date(y,m,d).getDay();if(w===0||w===6)we++;else if(HOL.has(ymd(y,m,d)))ho++;else wd++}return{n:Math.max(0,b-a+1),wd,we,ho}}
+const lab=(y,m,a,b)=>MS(y,m)+' '+a+' \u2013 '+b;
+window.calSummary=()=>{const n=new Date(),y=n.getFullYear(),m=n.getMonth(),dim=new Date(y,m+1,0).getDate(),cu=cutDay(),p=n.getDate()<=cu?[1,cu]:[cu+1,dim],c=calc(y,m,p[0],p[1]),e=calc(y,m,p[0],n.getDate());return{label:lab(y,m,p[0],p[1]),wd:c.wd,left:Math.max(0,c.wd-e.wd)}};
+let vy,vm,cw=null;
+const now0=()=>{const n=new Date();vy=n.getFullYear();vm=n.getMonth()};now0();
+function periods(){const dim=new Date(vy,vm+1,0).getDate(),cu=cutDay();return[{k:'a',a:1,b:cu,t:'CUTOFF 1'},{k:'b',a:cu+1,b:dim,t:'CUTOFF 2'}].map(p=>Object.assign(p,calc(vy,vm,p.a,p.b)))}
+function summaryText(){const P=periods(),hs=[...HOL].filter(x=>x.startsWith(vy+'-'+String(vm+1).padStart(2,'0'))).sort();return'Cutoff days \u00b7 '+MN(vy,vm)+' (Saturdays and Sundays are not counted)\n'+P.map(p=>lab(vy,vm,p.a,p.b)+': '+p.wd+' working days ('+p.n+' calendar days, '+p.we+' weekend days'+(p.ho?', '+p.ho+' holiday'+(p.ho>1?'s':''):'')+')').join('\n')+'\nMonth total: '+(P[0].wd+P[1].wd)+' working days'+(hs.length?'\nHolidays not counted: '+hs.map(x=>MS(vy,vm)+' '+(+x.slice(8))).join(', '):'')}
+function render(){if(!cw)return;const dim=new Date(vy,vm+1,0).getDate(),first=new Date(vy,vm,1).getDay(),cu=cutDay(),P=periods(),n=new Date(),inM=n.getFullYear()===vy&&n.getMonth()===vm;
+ let cells=['SUN','MON','TUE','WED','THU','FRI','SAT'].map(x=>'<div class="cgh">'+x+'</div>').join('');for(let i=0;i<first;i++)cells+='<span class="cc cem"></span>';
+ for(let d=1;d<=dim;d++){const w=new Date(vy,vm,d).getDay(),iso=ymd(vy,vm,d),we=w===0||w===6,ho=!we&&HOL.has(iso),cls='cc '+(d<=cu?'cba':'cbb')+(we?' cwe':'')+(ho?' cho':'')+(iso===today?' ctd':''),full=new Date(vy,vm,d).toLocaleDateString('en-PH',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  cells+=we?'<span class="'+cls+'" title="Weekend, not counted" aria-label="'+full+', weekend, not counted">'+d+'</span>':'<button type="button" class="'+cls+'" data-d="'+d+'" title="'+(ho?'Holiday, not counted. Tap to remove':'Working day. Tap to mark as a holiday')+'" aria-label="'+full+(ho?', holiday, not counted':', working day')+'" aria-pressed="'+ho+'">'+d+(ho?'<i>H</i>':'')+'</button>'}
+ const card=p=>'<div class="sc2"><div class="l"><span class="sw" style="background:'+(p.k==='a'?'color-mix(in srgb,var(--ac) 14%,var(--card))':'color-mix(in srgb,var(--ac2) 34%,var(--card))')+'"></span>'+p.t+' \u00b7 '+lab(vy,vm,p.a,p.b).toUpperCase()+'</div><div class="big">'+p.wd+' <small>working days</small></div><div class="hs">'+p.n+' calendar days \u00b7 '+p.we+' weekend days (Sat &amp; Sun)'+(p.ho?' \u00b7 '+p.ho+' holiday'+(p.ho>1?'s':''):'')+'</div></div>';
+ let cur='';if(inM){const p=n.getDate()<=cu?P[0]:P[1],e=calc(vy,vm,p.a,n.getDate());cur='<div class="cwt">Today is in <b>'+p.t.toLowerCase().replace('cutoff','Cutoff')+'</b> ('+lab(vy,vm,p.a,p.b)+'). Working days so far: <b>'+e.wd+'</b> of '+p.wd+' \u00b7 <b>'+Math.max(0,p.wd-e.wd)+'</b> left.</div>'}
+ const hs=[...HOL].filter(x=>x.startsWith(vy+'-'+String(vm+1).padStart(2,'0'))).sort();
+ cw.querySelector('.cwb').innerHTML='<div class="cwn"><button class="b g" id="cwp" aria-label="Previous month">\u25c0</button><b>'+MN(vy,vm)+'</b><button class="b g" id="cwx" aria-label="Next month">\u25b6</button><button class="chip" id="cwt">Today</button></div><div class="cg">'+cells+'</div><div class="sm">'+P.map(card).join('')+'</div><div class="cwt">Month total: <b>'+(P[0].wd+P[1].wd)+'</b> working days'+(hs.length?' \u00b7 holidays not counted: '+hs.map(x=>MS(vy,vm)+' '+(+x.slice(8))).join(', '):'')+'</div>'+cur
+ +'<div class="row" style="align-items:center;margin-top:12px"><label class="sub" style="display:flex;align-items:center;gap:8px">First cutoff ends on day <input class="in" type="number" id="cwc" min="1" max="27" value="'+cu+'"></label><button class="b g" id="cwcp">Copy summary</button></div><div class="hs" style="margin-top:8px">Saturdays and Sundays are never counted. Tap a weekday to mark it as a holiday (it is then not counted either). Tap it again to remove.</div>';
+ const q=id=>cw.querySelector('#'+id);
+ q('cwp').onclick=()=>{vm--;if(vm<0){vm=11;vy--}render()};q('cwx').onclick=()=>{vm++;if(vm>11){vm=0;vy++}render()};q('cwt').onclick=()=>{now0();render()};
+ q('cwc').onchange=e=>{let n=Math.round(+e.target.value);if(!(n>=1&&n<=27))n=15;sv('mgr_cut',n);render()};
+ q('cwcp').onclick=async()=>{const t=summaryText();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(x){}a.remove()}say(ok?'Summary copied.':'Could not copy automatically:\n\n'+t)};
+ cw.querySelectorAll('button.cc[data-d]').forEach(b=>b.onclick=()=>{const iso=ymd(vy,vm,+b.dataset.d);HOL.has(iso)?HOL.delete(iso):HOL.add(iso);sv('mgr_hol',[...HOL].sort());render();if(window.homeRender&&!$('#home').hidden)homeRender()})}
+function closeCal(){if(cw){cw.remove();cw=null}document.removeEventListener('keydown',escK)}
+function escK(e){if(e.key==='Escape'&&!$('#dlg'))closeCal()}
+window.openCal=()=>{closeCal();now0();cw=document.createElement('div');cw.id='calw';cw.innerHTML='<div class="cwc" role="dialog" aria-modal="true" aria-label="Calendar and cutoff days"><div class="cwh"><b>\ud83d\udcc5 Calendar and cutoff days</b><button class="b g" id="cwx0">\u2715 Close</button></div><div class="cwb"></div></div>';document.body.append(cw);cw.addEventListener('click',e=>{if(e.target===cw)closeCal()});cw.querySelector('#cwx0').onclick=closeCal;document.addEventListener('keydown',escK);render();cw.querySelector('#cwx0').focus()};
+$('#calb').onclick=openCal;
+window.__cal={reload(){HOL=new Set((ld('mgr_hol',[])||[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)));render();if(window.homeRender&&!$('#home').hidden)homeRender()}};
+if(window.homeRender&&!$('#home').hidden)homeRender();
 })();
 </script>
 </body></html>
