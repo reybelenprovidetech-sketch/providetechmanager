@@ -289,6 +289,12 @@ nav button[data-p=iv]::before{content:'\1F4C5'}
 #rvw .rvmsg{padding:28px 22px;color:#1f2937;font-size:15px;line-height:1.5;text-align:center}
 #rvw .rvmsg .b{margin-top:12px}
 </style>
+<style>
+#cv .cd{font-size:calc(13px*var(--cfs,1))}
+#cv .kc h4{font-size:calc(11px*var(--cfs,1))}
+#cv table{font-size:calc(13px*var(--cfs,1))}
+#cv th{font-size:calc(11px*var(--cfs,1))}
+</style>
 <div class="gate" id="gate"><form class="card" id="gf" style="max-width:380px;width:100%;margin:0"><img class="gatelg" data-logo alt="ProvideTech BrandWave logo"><div class="ttl" style="text-align:center">Providetech Manager</div><div class="sub" style="margin-bottom:12px">Sign in to continue.</div><label class="sub" for="gu">Username<input class="in" id="gu" name="username" autocomplete="username" autocapitalize="off" spellcheck="false"></label><label class="sub" for="gn" style="display:block;margin-top:10px">Your name (shown in the activity log)<input class="in" id="gn" name="displayname" autocomplete="name" maxlength="40"></label><label class="sub" for="gp" style="display:block;margin-top:10px">Password<input class="in" id="gp" name="password" type="password" autocomplete="current-password"></label><label class="sub" for="gk" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="gk" checked style="width:auto;margin:0"> Keep me signed in on this device</label><div id="ge" class="sub" style="color:#dc2626;min-height:18px;margin:8px 0" role="alert"></div><button class="b" type="submit" style="width:100%">Sign in</button></form></div><div class="w" id="app" hidden>
 <div class="hero"><div style="display:flex;align-items:center;gap:6px"><img class="brandlg" data-logo alt="ProvideTech BrandWave logo"><div><h1>Providetech Manager</h1><div class="sub" id="dt"></div><div class="synb" id="syn">Local only</div></div></div><div style="display:flex;gap:10px;align-items:center"><div id="clk"></div><button id="thb" title="Theme and background" style="border:0;border-radius:12px;padding:10px 12px;font-size:20px;cursor:pointer;background:rgba(255,255,255,.2)">🎨</button><button id="lgo" title="Sign out" style="border:0;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;cursor:pointer;background:rgba(255,255,255,.2);color:#fff">Sign out</button><span id="whoami" class="sub" style="color:#fff;opacity:.9"></span></div></div>
 <div class="card" id="thp" hidden style="margin-top:12px"><div class="lbl">MODE</div><div class="chips" id="thm"></div><div class="lbl" style="margin-top:12px">ACCENT COLORS (header, buttons, highlights)</div><div class="chips" id="tha"></div><div class="lbl" style="margin-top:12px">BACKGROUND COLOR</div><div class="chips" id="thc"></div><div class="lbl" style="margin-top:12px">DATA BACKUP / MOVE DATA</div><div class="chips"><button class="chip" id="bkx">Export all data</button><label class="chip" style="cursor:pointer">Import data<input type="file" id="bki" accept=".json,application/json" hidden></label></div><div class="sub" id="bkm" style="margin-top:6px">Use Export in your old copy, then Import here to move your data into the shared page.</div></div>
@@ -319,15 +325,15 @@ nav button[data-p=iv]::before{content:'\1F4C5'}
 </section>
 <section id="home"><div id="hm"></div></section>
 <section id="today" hidden><div class="mon" id="mon" hidden>Monday: Team meeting at 11:00 AM.</div>
-<div class="card" id="ph1"><div class="lbl">PERSON 1 · DAILY TASKS</div><input id="pn1" class="in" placeholder="Person’s name (example: Mam Kath)" maxlength="40" autocomplete="off" style="margin:0"></div>
+<div class="card" id="ph1"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="lbl" style="margin:0">PERSON 1 · DAILY TASKS</div><button class="b g" id="min1" aria-expanded="true" title="Minimize or maximize the tasks of Person 1">Minimize ▲</button></div><input id="pn1" class="in" placeholder="Person’s name (example: Mam Kath)" maxlength="40" autocomplete="off" style="margin:8px 0 0"></div>
 <div class="dash"><div><span>DONE</span><b id="d1">0</b></div><div><span>PENDING</span><b id="d2">0</b></div><div><span>NEXT UP</span><b id="d3">-</b></div></div>
 <div class="card"><b>Overall progress</b> <span id="pt" class="sub"></span><div class="bar"><i id="pb"></i></div></div>
-<div class="card"><div class="row" style="margin-top:0"><input id="nm" type="text" placeholder="Start (9:00 AM)" maxlength="10" autocomplete="off" style="flex:none;width:140px" title="Start time"><span class="sub" style="align-self:center">to</span><input id="ne" type="text" placeholder="End (9:30 AM)" maxlength="10" autocomplete="off" style="flex:none;width:140px" title="End time"><input id="nt" placeholder="Task / activity"><select id="nr" class="in" title="How often this task repeats" style="flex:none;min-width:150px"><option value="d">Every day</option><option value="wk">Weekdays (Mon-Fri)</option><option value="dow:1">Every Monday</option><option value="dow:2">Every Tuesday</option><option value="dow:3">Every Wednesday</option><option value="dow:4">Every Thursday</option><option value="dow:5">Every Friday</option><option value="dow:6">Every Saturday</option><option value="dow:0">Every Sunday</option><option value="once">Today only</option></select><button class="b" id="na">+ Add</button></div>
+<div id="p1body"><div class="card"><div class="row" style="margin-top:0"><input id="nm" type="text" placeholder="Start (9:00 AM)" maxlength="10" autocomplete="off" style="flex:none;width:140px" title="Start time"><span class="sub" style="align-self:center">to</span><input id="ne" type="text" placeholder="End (9:30 AM)" maxlength="10" autocomplete="off" style="flex:none;width:140px" title="End time"><input id="nt" placeholder="Task / activity"><select id="nr" class="in" title="How often this task repeats" style="flex:none;min-width:150px"><option value="d">Every day</option><option value="wk">Weekdays (Mon-Fri)</option><option value="dow:1">Every Monday</option><option value="dow:2">Every Tuesday</option><option value="dow:3">Every Wednesday</option><option value="dow:4">Every Thursday</option><option value="dow:5">Every Friday</option><option value="dow:6">Every Saturday</option><option value="dow:0">Every Sunday</option><option value="once">Today only</option></select><button class="b" id="na">+ Add</button></div>
 <div class="th2" style="margin-top:12px"><span>TIME (START - END)</span><span>TASK / ACTIVITIES</span><span>STATUS</span><span></span></div>
 <div id="L_t"></div><div class="sub" id="emp" hidden>No tasks yet. Add a start time, an end time and a task above.</div>
 <div class="row"><button class="b g" id="rs">Reset status</button><button class="b g" id="cd">Delete completed</button><button class="b g" id="cy">Copy yesterday's tasks</button></div></div>
 <div class="card"><div class="lbl">DOWNLOAD TODAY'S SCHEDULE</div><div class="sub" style="margin-bottom:8px">Image: 1800 × 1800 px. PDF: A4 portrait.</div><div class="row" style="margin-top:0"><button class="b" id="sdi">Download image (PNG)</button><button class="b" id="sdp">Download PDF (A4)</button></div></div>
-<div class="card"><div class="lbl">PREVIEW</div><div class="chips" id="spv"><button class="chip s on" data-pv="i">Image (PNG)</button><button class="chip s" data-pv="p">PDF (A4)</button></div><canvas id="sprev"></canvas><div class="sub" style="text-align:center;margin-top:8px">This is exactly what gets downloaded. Updates as you edit the tasks.</div></div>
+<div class="card"><div class="lbl">PREVIEW</div><div class="chips" id="spv"><button class="chip s on" data-pv="i">Image (PNG)</button><button class="chip s" data-pv="p">PDF (A4)</button></div><canvas id="sprev"></canvas><div class="sub" style="text-align:center;margin-top:8px">This is exactly what gets downloaded. Updates as you edit the tasks.</div></div></div>
 
 <div id="p2wrap">
 <div class="card" id="ph2" style="margin-top:26px;border-top:4px solid var(--ac2)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="lbl" style="margin:0">PERSON 2 · DAILY TASKS</div><button class="b g" id="min2" aria-expanded="true" title="Hide or show the tasks of Person 2">Minimize ▲</button></div><input id="pn2" class="in" placeholder="Person’s name (example: Sir Ian)" maxlength="40" autocomplete="off" style="margin:8px 0 0"></div>
@@ -359,6 +365,7 @@ nav button[data-p=iv]::before{content:'\1F4C5'}
 <div class="card"><div class="k" id="ck" style="margin:0"></div><div id="cf"></div></div>
 <div class="card"><div class="lbl">CLIENTS</div><div class="row"><input id="cq" placeholder="Search clients, business, rep, phone..."><select id="cr"></select><button class="b" id="cn">+ New client</button></div>
 <div class="wkbar"><span class="sub">View:</span><button class="chip on" id="vb">Board</button><button class="chip" id="vl">List</button></div>
+<div class="wkbar" style="margin-top:10px"><span class="sub">Text size:</span><button class="b g" id="fsm" title="Smaller text" aria-label="Make client text smaller">A−</button><input type="range" id="fsr" min="70" max="200" step="5" value="100" aria-label="Client text size" style="flex:1 1 140px;max-width:260px;min-height:0;padding:0;border:0;background:transparent"><button class="b g" id="fsp" title="Bigger text" aria-label="Make client text bigger">A+</button><b id="fsv" style="min-width:48px">100%</b><button class="chip" id="fs0" title="Back to normal size">Reset</button></div>
 <div class="wkbar" style="margin-top:10px"><span class="sub">Closed date:</span><button class="chip on" data-cp="all">All time</button><button class="chip" data-cp="day">Daily</button><button class="chip" data-cp="week">Weekly</button><button class="chip" data-cp="month">Monthly</button></div>
 <div class="wkbar" id="cpn" hidden style="margin-top:10px"><button class="b g" id="cpp" title="Previous">◀</button><b id="cpl" style="flex:1;text-align:center;min-width:170px"></b><button class="b g" id="cpx" title="Next">▶</button><button class="chip" id="cpt">Today</button><input type="date" class="in" id="cpd" title="Jump to a date"></div>
 <div class="sub" id="cpm" hidden style="margin-top:8px">Showing only clients with a closed date in this period. Open leads and deals are hidden.</div></div>
@@ -1379,7 +1386,7 @@ LOGO.addEventListener('load',()=>{try{sprev2()}catch(e){}});
 
 /* live updates from other devices */
 window.__p2={draw:draw2,reload(k){if(k===KT){TK2=ld(KT,[]);if(!Array.isArray(TK2))TK2=[];fixT();draw2()}else if(k===KD){S2=ld(KD,null);fixS();draw2()}else if(k==='mgr_pname1'){$('#pn1').value=ld(k,'')||'';try{sprev()}catch(e){}}else if(k==='mgr_pname2'){$('#pn2').value=ld(k,'')||'';try{sprev2()}catch(e){}}}};
-const applyMin=m=>{$('#p2body').hidden=m;$('#min2').textContent=m?'Expand ▼':'Minimize ▲';$('#min2').setAttribute('aria-expanded',String(!m))};
+const applyMin=m=>{$('#p2body').hidden=m;$('#min2').textContent=m?'Maximize ▼':'Minimize ▲';$('#min2').setAttribute('aria-expanded',String(!m))};
 let m2=false;try{m2=localStorage.getItem('ui_p2min')==='1'}catch(e){}
 applyMin(m2);
 $('#min2').onclick=()=>{m2=!m2;applyMin(m2);try{localStorage.setItem('ui_p2min',m2?'1':'0')}catch(e){}};
@@ -1661,6 +1668,20 @@ $('#ivrfr').onchange=async e=>{const f=e.target.files[0];e.target.value='';const
 setInterval(retryUploads,60000);setTimeout(retryUploads,5000);
 setTimeout(async()=>{try{const used=new Set(IV.filter(x=>x.rf).map(x=>x.rf.id));for(const k of await fKeys()){if(used.has(k))continue;const r=await fGet(k);if(r&&Date.now()-(r.t||0)>7*864e5)fDel(k)}}catch(e){}},8000);
 $('#ivd').value=today;modeUI();resUI();ivRender();
+})();
+</script>
+
+<script>
+/* ===== PERSON 1 minimize / maximize + CRM client text size ===== */
+(()=>{
+let m1=false;try{m1=localStorage.getItem('ui_p1min')==='1'}catch(e){}
+const ap1=()=>{$('#p1body').hidden=m1;$('#min1').textContent=m1?'Maximize ▼':'Minimize ▲';$('#min1').setAttribute('aria-expanded',String(!m1))};
+ap1();$('#min1').onclick=()=>{m1=!m1;ap1();try{localStorage.setItem('ui_p1min',m1?'1':'0')}catch(e){}};
+const K='ui_cfs',MN=70,MX=200;let v=100;try{const n=+localStorage.getItem(K);if(n>=MN&&n<=MX)v=n}catch(e){}
+const ap=()=>{$('#cv').style.setProperty('--cfs',String(v/100));$('#fsr').value=v;$('#fsv').textContent=v+'%'};
+const set=n=>{v=Math.min(MX,Math.max(MN,Math.round(n/5)*5));ap();try{localStorage.setItem(K,String(v))}catch(e){}};
+$('#fsm').onclick=()=>set(v-10);$('#fsp').onclick=()=>set(v+10);$('#fsr').oninput=e=>set(+e.target.value);$('#fs0').onclick=()=>set(100);
+ap();
 })();
 </script>
 </body></html>
