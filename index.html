@@ -346,6 +346,7 @@ nav button[data-p=iv]::before{content:'\1F465'}
 <section id="iv" hidden>
 <div class="chips" id="stnav" style="margin-bottom:14px"><button class="chip on" data-sub="emp" id="stn_e">👥 Employees</button><button class="chip" data-sub="tr" id="stn_t">🎓 Trainees</button><button class="chip" data-sub="iv" id="stn_i">📅 Interviews</button></div>
 <div class="ivt" id="sts"></div>
+<input type="file" id="stcq" hidden accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.gif,.bmp,.heic,application/pdf,image/*">
 
 <div id="stemp">
 <div class="card" id="sefc"><div class="ph"><div class="lbl" id="sefl" style="margin:0">ADD AN EMPLOYEE</div><button class="b g" id="seimp" type="button" hidden>Import from attendance sheet</button></div>
@@ -359,6 +360,7 @@ nav button[data-p=iv]::before{content:'\1F465'}
 <label class="sub">Email<input class="in" id="seem" type="email" maxlength="80" autocomplete="off" placeholder="name@email.com"></label>
 </div>
 <label class="sub" style="display:block;margin-top:10px">Notes<textarea class="in" id="sent" maxlength="500" style="min-height:56px" placeholder="Remarks"></textarea></label>
+<div style="margin-top:12px"><div class="lbl">CONTRACT (OPTIONAL)</div><div class="row" style="margin-top:0;align-items:center"><input type="file" id="sectf" hidden accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.gif,.bmp,.heic,application/pdf,image/*"><button class="b g" id="sectb" type="button">📎 Upload contract</button><button class="b g" id="sectx" type="button" hidden>Remove</button><span class="sub" id="sect">No contract uploaded</span></div><div class="sub" style="margin-top:4px">PDF, image (JPG or PNG) or Word (.docx). Up to 5 MB. You can view and print it from the employee list.</div></div>
 <div class="row" style="align-items:center"><label class="sub" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="seat" checked style="min-width:0;flex:none"> Add to the attendance sheet</label></div>
 <div class="row" style="align-items:center"><button class="b" id="seadd" type="button">Add employee</button><button class="b g" id="secan" type="button" hidden>Cancel edit</button><span class="sub" id="sems" role="status"></span></div>
 <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">Add many at once</summary><div class="sub" style="margin:8px 0">One person per line. Type the position after a comma if you like, for example: Maria Santos, Sales Manager</div><textarea class="in" id="sebk" style="min-height:96px" placeholder="Maria Santos, Sales Manager&#10;Juan Cruz, Graphic Designer"></textarea><div class="row"><button class="b g" id="sebka" type="button">Add these names</button></div></details>
@@ -382,6 +384,7 @@ nav button[data-p=iv]::before{content:'\1F465'}
 </div>
 <div class="wkbar" style="margin-top:8px"><span class="sub">Quick end date from the start date:</span><button class="chip" type="button" data-qm="1">1 month</button><button class="chip" type="button" data-qm="2">2 months</button><button class="chip" type="button" data-qm="3">3 months</button><button class="chip" type="button" data-qm="6">6 months</button></div>
 <label class="sub" style="display:block;margin-top:10px">Notes<textarea class="in" id="trnt" maxlength="500" style="min-height:56px" placeholder="Remarks, supervisor, requirements"></textarea></label>
+<div style="margin-top:12px"><div class="lbl">CONTRACT (OPTIONAL)</div><div class="row" style="margin-top:0;align-items:center"><input type="file" id="trctf" hidden accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp,.gif,.bmp,.heic,application/pdf,image/*"><button class="b g" id="trctb" type="button">📎 Upload contract</button><button class="b g" id="trctx" type="button" hidden>Remove</button><span class="sub" id="trct">No contract uploaded</span></div><div class="sub" style="margin-top:4px">PDF, image (JPG or PNG) or Word (.docx). Up to 5 MB. You can view and print it from the trainee list.</div></div>
 <div class="row" style="align-items:center"><label class="sub" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="trat" checked style="min-width:0;flex:none"> Add to the attendance sheet</label></div>
 <div class="row" style="align-items:center"><button class="b" id="tradd" type="button">Add trainee</button><button class="b g" id="trcan" type="button" hidden>Cancel edit</button><span class="sub" id="trms" role="status"></span></div></div>
 <div class="card"><div class="lbl">TRAINEE LIST</div>
@@ -1764,8 +1767,9 @@ $('#ivrf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
 $('#ivrfx').onclick=()=>{if(!pend&&rmOld){rmOld=false}else{pend=null;if(curRf)rmOld=true}resUI()};
 $('#ivrfr').onchange=async e=>{const f=e.target.files[0];e.target.value='';const id=attId;attId=null;if(!f||!id)return;const x=IV.find(y=>y.id===id);if(!x)return;try{const p=await prep(f);if(x.rf){fDel(x.rf.id);cloudDel(x.rf.id)}x.rf=await storeRes(p);save();ivRender();retryUploads();say('Resume attached to '+x.n+'.')}catch(er){say(er.message)}};
 setInterval(retryUploads,60000);setTimeout(retryUploads,5000);
-setTimeout(async()=>{try{const used=new Set(IV.filter(x=>x.rf).map(x=>x.rf.id));for(const k of await fKeys()){if(used.has(k))continue;const r=await fGet(k);if(r&&Date.now()-(r.t||0)>7*864e5)fDel(k)}}catch(e){}},8000);
+setTimeout(async()=>{try{const used=new Set(IV.filter(x=>x.rf).map(x=>x.rf.id));(ld('mgr_staff',[])||[]).forEach(x=>{if(x&&x.ct)used.add(x.ct.id)});for(const k of await fKeys()){if(used.has(k))continue;const r=await fGet(k);if(r&&Date.now()-(r.t||0)>7*864e5)fDel(k)}}catch(e){}},8000);
 $('#ivd').value=today;modeUI();resUI();ivRender();
+window.__ff={fmt,prep,storeRes,fGet,fDel,cloudOK,cloudPut,cloudDel,openRes};
 })();
 </script>
 
@@ -1858,6 +1862,8 @@ function trInfo(x){const t=today,total=diff(x.sd,x.ed)+1,el=Math.min(total,Math.
  else if(t>x.ed){txt='Ended '+pl(diff(x.ed,t),'day')+' ago';late=live(x)}
  else{const left=diff(t,x.ed);txt='Day '+el+' of '+total+' \u00b7 '+(left?pl(left,'day')+' left':'last day')+' \u00b7 '+pl(wdays(t,x.ed),'working day')+' left'}
  return{total,el,pct:Math.round(el/total*100),txt,late,wd:wdays(x.sd,x.ed)}}
+const ctLine=x=>x.ct?'<div class="hs"><a href="#" class="rfl" data-a="cv" title="View contract">\ud83d\udcc4 Contract: '+esc(x.ct.name)+'</a> \u00b7 '+(window.__ff?__ff.fmt(x.ct.size):'')+(x.ct.up?'':' \u00b7 this device only')+'</div>':'';
+const ctBtns=x=>x.ct?'<button class="ib" data-a="cv" title="View contract" aria-label="View contract">\ud83d\udcc4</button><button class="ib" data-a="cp" title="Print contract" aria-label="Print contract">\ud83d\udda8</button>':'<button class="ib" data-a="ca" title="Upload contract (PDF, image or Word)" aria-label="Upload contract">\ud83d\udcce</button>';
 const E=()=>ST.filter(x=>x.ty==='E'),T=()=>ST.filter(x=>x.ty==='T');
 const srtT=a=>a.slice().sort((p,q)=>(live(q)-live(p))||p.ed.localeCompare(q.ed)||p.n.localeCompare(q.n));
 window.staffSummary=()=>{const tr=T().filter(live),trn=srtT(tr).map(x=>{const i=trInfo(x);return{n:x.n,pos:x.pos,late:i.late,txt:i.late?'Ended, update status':today<x.sd?'Starts '+dShort(x.sd):(x.ed===today?'Last day':pl(diff(today,x.ed),'day')+' left')}});
@@ -1867,8 +1873,8 @@ window.staffSummary=()=>{const tr=T().filter(live),trn=srtT(tr).map(x=>{const i=
 function rowE(x){const att=inEmp(x.n);
  return'<div class="ivr'+(x.st!=='Active'?' x':'')+'" data-id="'+x.id+'"><div class="ivtm"><b>'+esc(x.sd?dShort(x.sd):'No date')+'</b><span>'+(x.sd?esc(tenure(x.sd)):'date started')+'</span></div>'
  +'<div class="ivmn"><b>'+esc(x.n)+'</b> <span class="hs">'+esc([x.pos,x.dp].filter(Boolean).join(' \u00b7 '))+'</span><div>'+(x.et?'<span class="pill">'+esc(x.et)+'</span>':'')+(att?'<span class="pill ok">In attendance sheet</span>':'<button type="button" class="chip s" data-a="att" style="min-height:26px;padding:0 10px;font-size:11px">+ Add to attendance</button>')+'</div>'
- +((x.ph||x.em)?'<div class="hs">'+[x.ph,x.em].filter(Boolean).map(esc).join(' \u00b7 ')+'</div>':'')+(x.tr?'<div class="hs">\ud83c\udf93 Trained '+esc(dShort(x.tr.s))+' to '+esc(dShort(x.tr.e))+'</div>':'')+(x.nt?'<div class="hs">\ud83d\udcdd '+esc(x.nt)+'</div>':'')+'</div>'
- +'<div class="ivac"><select class="st ast '+(x.st==='Active'?'astP':'')+'" data-f="st" title="Status"><option'+(x.st==='Active'?' selected':'')+'>Active</option><option'+(x.st==='Resigned'?' selected':'')+'>Resigned</option></select><button class="ib" data-a="ed" title="Edit" aria-label="Edit">\u270e</button><button class="ib" data-a="del" title="Delete" aria-label="Delete">\u2715</button></div></div>'}
+ +((x.ph||x.em)?'<div class="hs">'+[x.ph,x.em].filter(Boolean).map(esc).join(' \u00b7 ')+'</div>':'')+ctLine(x)+(x.tr?'<div class="hs">\ud83c\udf93 Trained '+esc(dShort(x.tr.s))+' to '+esc(dShort(x.tr.e))+'</div>':'')+(x.nt?'<div class="hs">\ud83d\udcdd '+esc(x.nt)+'</div>':'')+'</div>'
+ +'<div class="ivac"><select class="st ast '+(x.st==='Active'?'astP':'')+'" data-f="st" title="Status"><option'+(x.st==='Active'?' selected':'')+'>Active</option><option'+(x.st==='Resigned'?' selected':'')+'>Resigned</option></select>'+ctBtns(x)+'<button class="ib" data-a="ed" title="Edit" aria-label="Edit">\u270e</button><button class="ib" data-a="del" title="Delete" aria-label="Delete">\u2715</button></div></div>'}
 const TSC={Ongoing:'astH',Extended:'astL',Completed:'astP',Dropped:'astA'};
 function rowT(x){const i=trInfo(x),att=inEmp(x.n);
  return'<div class="ivr'+(!live(x)?' x':'')+(i.late?' late':'')+'" data-id="'+x.id+'"><div class="ivtm"><b>'+esc(dShort(x.sd))+'</b><span>to '+esc(dShort(x.ed))+'</span></div>'
@@ -1876,8 +1882,8 @@ function rowT(x){const i=trInfo(x),att=inEmp(x.n);
  +'<div class="trb" title="'+i.pct+'% of the training period"><i style="width:'+i.pct+'%"></i></div><div class="hs">'+esc(i.txt)+'</div><div class="hs">'+pl(i.total,'day')+' in total \u00b7 '+pl(i.wd,'working day')+' (Sat &amp; Sun not counted)</div>'
  +'<div style="margin-top:4px">'+(att?'<span class="pill ok">In attendance sheet</span>':'<button type="button" class="chip s" data-a="att" style="min-height:26px;padding:0 10px;font-size:11px">+ Add to attendance</button>')+'</div>'
  +((x.ph||x.em)?'<div class="hs">'+[x.ph,x.em].filter(Boolean).map(esc).join(' \u00b7 ')+'</div>':'')+(x.nt?'<div class="hs">\ud83d\udcdd '+esc(x.nt)+'</div>':'')
- +(i.late?'<div class="hs dn"><b style="display:inline;font-size:12px">The training period has ended.</b> Please update the status.</div>':'')+'</div>'
- +'<div class="ivac"><select class="st ast '+(TSC[x.st]||'')+'" data-f="st" title="Status">'+['Ongoing','Extended','Completed','Dropped'].map(o=>'<option'+(o===x.st?' selected':'')+'>'+o+'</option>').join('')+'</select><button class="ib" data-a="mke" title="Make this trainee an employee" aria-label="Make employee">\ud83c\udf93\u2192\ud83d\udc64</button><button class="ib" data-a="ed" title="Edit" aria-label="Edit">\u270e</button><button class="ib" data-a="del" title="Delete" aria-label="Delete">\u2715</button></div></div>'}
+ +ctLine(x)+(i.late?'<div class="hs dn"><b style="display:inline;font-size:12px">The training period has ended.</b> Please update the status.</div>':'')+'</div>'
+ +'<div class="ivac"><select class="st ast '+(TSC[x.st]||'')+'" data-f="st" title="Status">'+['Ongoing','Extended','Completed','Dropped'].map(o=>'<option'+(o===x.st?' selected':'')+'>'+o+'</option>').join('')+'</select><button class="ib" data-a="mke" title="Make this trainee an employee" aria-label="Make employee">\ud83c\udf93\u2192\ud83d\udc64</button>'+ctBtns(x)+'<button class="ib" data-a="ed" title="Edit" aria-label="Edit">\u270e</button><button class="ib" data-a="del" title="Delete" aria-label="Delete">\u2715</button></div></div>'}
 function stRender(){
  const e=E(),t=T(),ae=e.filter(x=>x.st==='Active'),lt=t.filter(live),end=lt.filter(x=>x.ed>=today&&diff(today,x.ed)<=14),upd=lt.filter(x=>x.ed<today),na=[...ae,...lt].filter(x=>!inEmp(x.n));
  const tl=(l,b,sub)=>'<div class="hk"><span class="l">'+l+'</span><b>'+b+'</b><span class="hs">'+sub+'</span></div>';
@@ -1898,12 +1904,14 @@ $('#stnav').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');
 
 /* ---------- employee form ---------- */
 const flash=(id,t)=>{const el=$(id);el.textContent=t;clearTimeout(el._t);el._t=setTimeout(()=>el.textContent='',4000)};
-function clearE(){['#sen','#sep','#sed','#ses','#seph','#seem','#sent'].forEach(q=>$(q).value='');$('#set').value='';$('#seat').checked=true;eEd=null;$('#sefl').textContent='ADD AN EMPLOYEE';$('#seadd').textContent='Add employee';$('#secan').hidden=true}
+const CF={E:{pend:null,rm:false,cur:null,p:'se'},T:{pend:null,rm:false,cur:null,p:'tr'}};
+function clearE(){CF.E.pend=null;CF.E.rm=false;CF.E.cur=null;ctUI('E');['#sen','#sep','#sed','#ses','#seph','#seem','#sent'].forEach(q=>$(q).value='');$('#set').value='';$('#seat').checked=true;eEd=null;$('#sefl').textContent='ADD AN EMPLOYEE';$('#seadd').textContent='Add employee';$('#secan').hidden=true}
 async function saveE(){const n=vv('#sen');if(!n){say('Please type the employee name.');$('#sen').focus();return}
  const old=eEd?ST.find(x=>x.id===eEd):null;
  if(!old&&E().some(x=>x.n.toLowerCase()===n.toLowerCase())&&!await ask(n+' is already on the employee list. Add anyway?',{yes:'Add anyway',no:'Go back'}))return;
  const rec={id:old?old.id:'st_'+Date.now(),ty:'E',n,pos:vv('#sep'),dp:vv('#sed'),et:$('#set').value,sd:$('#ses').value,ph:vv('#seph'),em:vv('#seem'),nt:$('#sent').value.trim(),st:old?old.st:'Active',tr:old?old.tr:undefined};
- if(old)ST[ST.indexOf(old)]=rec;else ST.push(rec);const a=$('#seat').checked&&toAtt(n);save();clearE();fe=rec.st==='Active'?'act':'all';stRender();
+ try{rec.ct=await applyCt(CF.E,old)}catch(er){say('The contract could not be saved: '+er.message);return}
+ if(old)ST[ST.indexOf(old)]=rec;else ST.push(rec);const a=$('#seat').checked&&toAtt(n);save();retryCt();clearE();fe=rec.st==='Active'?'act':'all';stRender();
  flash('#sems','\u2713 '+(old?'Saved changes to ':'Added ')+n+(a?' and added to the attendance sheet':''));$('#sen').focus()}
 $('#seadd').onclick=saveE;$('#secan').onclick=()=>{clearE()};
 ['#sen','#sep','#sed','#seph','#seem'].forEach(q=>$(q).addEventListener('keydown',e=>{if(e.key==='Enter')saveE()}));
@@ -1915,7 +1923,7 @@ $('#seimp').onclick=async()=>{const miss=EMP.filter(n=>!E().some(x=>x.n.toLowerC
 $('#sef').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){fe=b.dataset.f;stRender()}});$('#seq').addEventListener('input',stRender);
 
 /* ---------- trainee form ---------- */
-function clearT(){['#trn','#trp','#trs','#trsd','#tred','#trph','#trem','#trnt'].forEach(q=>$(q).value='');$('#trat').checked=true;tEd=null;$('#trfl').textContent='ADD A TRAINEE';$('#tradd').textContent='Add trainee';$('#trcan').hidden=true}
+function clearT(){CF.T.pend=null;CF.T.rm=false;CF.T.cur=null;ctUI('T');['#trn','#trp','#trs','#trsd','#tred','#trph','#trem','#trnt'].forEach(q=>$(q).value='');$('#trat').checked=true;tEd=null;$('#trfl').textContent='ADD A TRAINEE';$('#tradd').textContent='Add trainee';$('#trcan').hidden=true}
 async function saveT(){const n=vv('#trn'),sd=$('#trsd').value,ed=$('#tred').value;
  if(!n){say('Please type the trainee name.');$('#trn').focus();return}
  if(!sd||!ed){say('Please choose the date started and the date to finish.');return}
@@ -1923,27 +1931,50 @@ async function saveT(){const n=vv('#trn'),sd=$('#trsd').value,ed=$('#tred').valu
  const old=tEd?ST.find(x=>x.id===tEd):null;
  if(!old&&T().some(x=>x.n.toLowerCase()===n.toLowerCase()&&live(x))&&!await ask(n+' is already an ongoing trainee. Add anyway?',{yes:'Add anyway',no:'Go back'}))return;
  const rec={id:old?old.id:'st_'+Date.now(),ty:'T',n,pos:vv('#trp'),sc:vv('#trs'),sd,ed,ph:vv('#trph'),em:vv('#trem'),nt:$('#trnt').value.trim(),st:old?old.st:'Ongoing'};
- if(old)ST[ST.indexOf(old)]=rec;else ST.push(rec);const a=$('#trat').checked&&toAtt(n);save();clearT();ft=live(rec)?'act':'all';stRender();
+ try{rec.ct=await applyCt(CF.T,old)}catch(er){say('The contract could not be saved: '+er.message);return}
+ if(old)ST[ST.indexOf(old)]=rec;else ST.push(rec);const a=$('#trat').checked&&toAtt(n);save();retryCt();clearT();ft=live(rec)?'act':'all';stRender();
  flash('#trms','\u2713 '+(old?'Saved changes to ':'Added ')+n+(a?' and added to the attendance sheet':''));$('#trn').focus()}
 $('#tradd').onclick=saveT;$('#trcan').onclick=()=>{clearT()};
 ['#trn','#trp','#trs','#trph','#trem'].forEach(q=>$(q).addEventListener('keydown',e=>{if(e.key==='Enter')saveT()}));
 document.querySelectorAll('[data-qm]').forEach(b=>b.onclick=()=>{const s=$('#trsd').value;if(!s){say('Choose the date started first.');return}const n=+b.dataset.qm,d=mk(s),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));d.setDate(d.getDate()-1);$('#tred').value=isoD(d)});
 $('#trf').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){ft=b.dataset.f;stRender()}});$('#trq').addEventListener('input',stRender);
 
+/* ---------- contract files (shares the file storage / cloud / viewer used by interview resumes) ---------- */
+const fmtS=n=>window.__ff?__ff.fmt(n):'';
+function ctUI(k){const c=CF[k],P='#'+c.p,cur=c.pend?{name:c.pend.name,size:c.pend.blob.size,tag:' \u00b7 will be saved with this '+(k==='E'?'employee':'trainee')}:(c.cur&&!c.rm?{name:c.cur.name,size:c.cur.size,tag:''}:null);
+ $(P+'ct').textContent=cur?'\ud83d\udcc4 '+cur.name+' \u00b7 '+fmtS(cur.size)+cur.tag:(c.rm?'The contract will be removed when you save.':'No contract uploaded');
+ $(P+'ctb').textContent=cur?'Change file':'\ud83d\udcce Upload contract';$(P+'ctx').hidden=!(cur||c.rm);$(P+'ctx').textContent=(!cur&&c.rm)?'Keep contract':'Remove'}
+async function applyCt(c,old){const F=window.__ff;let ct=old?old.ct:undefined;
+ if(c.rm&&old&&old.ct){F.fDel(old.ct.id);F.cloudDel(old.ct.id);ct=undefined}
+ if(c.pend){if(old&&old.ct&&!c.rm){F.fDel(old.ct.id);F.cloudDel(old.ct.id)}ct=await F.storeRes(c.pend)}
+ return ct}
+const UPD=new Set(),FAILC={};
+async function retryCt(){const F=window.__ff;if(!F||!F.cloudOK())return;for(const x of ST.slice()){const c=x.ct;if(!c||c.up||UPD.has(c.id)||(FAILC[c.id]||0)>=3)continue;const rec=await F.fGet(c.id);if(!rec)continue;UPD.add(c.id);const ok=await F.cloudPut(c.id,rec);UPD.delete(c.id);if(ok){const y=ST.find(z=>z.id===x.id);if(y&&y.ct&&y.ct.id===c.id&&!y.ct.up){y.ct.up=true;save();stRender()}}else FAILC[c.id]=(FAILC[c.id]||0)+1}}
+[['E','se'],['T','tr']].forEach(([k,p])=>{
+ $('#'+p+'ctb').onclick=()=>$('#'+p+'ctf').click();
+ $('#'+p+'ctf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{CF[k].pend=await __ff.prep(f);CF[k].rm=false;ctUI(k)}catch(er){say(er.message)}};
+ $('#'+p+'ctx').onclick=()=>{const c=CF[k];if(!c.pend&&c.rm){c.rm=false}else{c.pend=null;if(c.cur)c.rm=true}ctUI(k)}});
+let ctId=null;
+$('#stcq').onchange=async e=>{const f=e.target.files[0];e.target.value='';const id=ctId;ctId=null;if(!f||!id)return;const x=ST.find(y=>y.id===id);if(!x)return;
+ try{const p=await __ff.prep(f);if(x.ct){__ff.fDel(x.ct.id);__ff.cloudDel(x.ct.id)}x.ct=await __ff.storeRes(p);save();stRender();retryCt();say('Contract uploaded for '+x.n+'.')}catch(er){say(er.message)}};
+
 /* ---------- row actions ---------- */
 async function rowAct(e){const r=e.target.closest('.ivr');if(!r)return;const x=ST.find(y=>y.id===r.dataset.id);if(!x)return;
  const sel=e.target.closest('select[data-f]');if(sel&&e.type==='change'){x.st=sel.value;save();stRender();return}
- if(e.type!=='click')return;const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(e.type!=='click')return;const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();const a=b.dataset.a;
+ if((a==='cv'||a==='cp')&&x.ct){if(window.__ff)__ff.openRes({n:x.n+' \u00b7 Contract',rf:x.ct},a==='cp');return}
+ if(a==='ca'){ctId=x.id;$('#stcq').click();return}
  if(a==='att'){toAtt(x.n);stRender();return}
- if(a==='del'){if(await ask('Delete '+x.n+' from the '+(x.ty==='E'?'employee':'trainee')+' list?\n\nThis does not remove them from the attendance sheet.',{yes:'Delete',no:'Keep'})){ST=ST.filter(y=>y.id!==x.id);if(eEd===x.id)clearE();if(tEd===x.id)clearT();save();stRender()}return}
+ if(a==='del'){if(await ask('Delete '+x.n+' from the '+(x.ty==='E'?'employee':'trainee')+' list?\n\nThis does not remove them from the attendance sheet.',{yes:'Delete',no:'Keep'})){ST=ST.filter(y=>y.id!==x.id);if(x.ct&&window.__ff)setTimeout(()=>{if(!ST.some(y=>y.ct&&y.ct.id===x.ct.id)){__ff.fDel(x.ct.id);__ff.cloudDel(x.ct.id)}},60000);if(eEd===x.id)clearE();if(tEd===x.id)clearT();save();stRender()}return}
  if(a==='mke'){if(!await ask('Move '+x.n+' to the employee list?\n\nThe date hired is set to today. You can change it with the edit button.',{yes:'Make employee',no:'Cancel'}))return;
   x.tr={s:x.sd,e:x.ed};x.ty='E';x.st='Active';x.sd=today;x.et='';x.dp='';delete x.ed;delete x.sc;save();fe='act';stRender();setSub('emp');return}
- if(a==='ed'){if(x.ty==='E'){eEd=x.id;$('#sen').value=x.n;$('#sep').value=x.pos||'';$('#sed').value=x.dp||'';$('#set').value=x.et||'';$('#ses').value=x.sd||'';$('#seph').value=x.ph||'';$('#seem').value=x.em||'';$('#sent').value=x.nt||'';$('#seat').checked=inEmp(x.n);$('#sefl').textContent='EDIT EMPLOYEE';$('#seadd').textContent='Save changes';$('#secan').hidden=false;$('#sefc').scrollIntoView({behavior:'smooth',block:'start'})}
-  else{tEd=x.id;$('#trn').value=x.n;$('#trp').value=x.pos||'';$('#trs').value=x.sc||'';$('#trsd').value=x.sd;$('#tred').value=x.ed;$('#trph').value=x.ph||'';$('#trem').value=x.em||'';$('#trnt').value=x.nt||'';$('#trat').checked=inEmp(x.n);$('#trfl').textContent='EDIT TRAINEE';$('#tradd').textContent='Save changes';$('#trcan').hidden=false;$('#trfc').scrollIntoView({behavior:'smooth',block:'start'})}}}
+ if(a==='ed'){if(x.ty==='E'){eEd=x.id;$('#sen').value=x.n;$('#sep').value=x.pos||'';$('#sed').value=x.dp||'';$('#set').value=x.et||'';$('#ses').value=x.sd||'';$('#seph').value=x.ph||'';$('#seem').value=x.em||'';$('#sent').value=x.nt||'';$('#seat').checked=inEmp(x.n);CF.E.cur=x.ct||null;CF.E.pend=null;CF.E.rm=false;ctUI('E');$('#sefl').textContent='EDIT EMPLOYEE';$('#seadd').textContent='Save changes';$('#secan').hidden=false;$('#sefc').scrollIntoView({behavior:'smooth',block:'start'})}
+  else{tEd=x.id;$('#trn').value=x.n;$('#trp').value=x.pos||'';$('#trs').value=x.sc||'';$('#trsd').value=x.sd;$('#tred').value=x.ed;$('#trph').value=x.ph||'';$('#trem').value=x.em||'';$('#trnt').value=x.nt||'';$('#trat').checked=inEmp(x.n);CF.T.cur=x.ct||null;CF.T.pend=null;CF.T.rm=false;ctUI('T');$('#trfl').textContent='EDIT TRAINEE';$('#tradd').textContent='Save changes';$('#trcan').hidden=false;$('#trfc').scrollIntoView({behavior:'smooth',block:'start'})}}}
 ['#selist','#trlist'].forEach(q=>{$(q).addEventListener('click',rowAct);$(q).addEventListener('change',rowAct)});
 
 window.__st={reload(){ST=ld(KEY,[]);if(!Array.isArray(ST))ST=[];stRender();if(!$('#home').hidden&&window.homeRender)homeRender()}};
 setInterval(()=>{if(!$('#iv').hidden&&!document.hidden&&!document.activeElement.closest('#sefc,#trfc'))stRender()},60000);
+setInterval(retryCt,60000);setTimeout(retryCt,6000);
 setSub(sub);
 if(window.homeRender&&!$('#home').hidden)homeRender();
 })();
