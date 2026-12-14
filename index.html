@@ -2415,9 +2415,21 @@ function printLeave(id){
  <p>Thank you for your time and consideration.</p><p class="closing">Respectfully yours,</p>
  <div class="signatures"><div class="signature">${esc(x.employeeName)}<small>Employee Signature / Date</small></div><div class="signature"> &nbsp;<small>Reviewed / Approved By</small></div></div>
  </div><div class="footer">ProvideTech BrandWave Advertising Services</div></main><script>window.onload=()=>window.print();<\\/script></body></html>`;
- const w=window.open('','_blank','width=900,height=750');
- if(!w){say('Please allow pop-ups to print or save as PDF.');return}
- w.document.open();w.document.write(doc);w.document.close();
+ // Display the document inside the app before printing; this avoids popup blockers.
+ const oldPreview=document.getElementById('leavePreviewModal');
+ if(oldPreview) oldPreview.remove();
+ const modal=document.createElement('div');
+ modal.id='leavePreviewModal';
+ modal.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.72);display:flex;flex-direction:column;padding:12px;box-sizing:border-box';
+ modal.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;padding:10px 12px;border-radius:12px 12px 0 0"><strong style="font:600 15px Arial,sans-serif;color:#172033">Leave Request Preview</strong><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="leavePreviewPrint" style="border:0;border-radius:8px;padding:10px 14px;background:#1769e0;color:#fff;font-weight:600">Print / Save as PDF</button><button type="button" id="leavePreviewClose" style="border:1px solid #cbd5e1;border-radius:8px;padding:10px 14px;background:#fff;color:#172033">Close</button></div></div><iframe title="Leave request document preview" style="flex:1;width:100%;min-height:0;border:0;background:#fff;border-radius:0 0 12px 12px"></iframe>';
+ document.body.append(modal);
+ const previewFrame=modal.querySelector('iframe');
+ previewFrame.srcdoc=doc.replace('<script>window.onload=()=>window.print();<\\/script>','');
+ modal.querySelector('#leavePreviewPrint').onclick=()=>{
+   try{previewFrame.contentWindow.focus();previewFrame.contentWindow.print();}
+   catch(err){say('Unable to open the print dialog. Please try again.');}
+ };
+ modal.querySelector('#leavePreviewClose').onclick=()=>modal.remove();
 }
 $('#lvSave').onclick=saveLeave;$('#lvCancel').onclick=clearLeave;
 $('#lvList').addEventListener('click',async e=>{
