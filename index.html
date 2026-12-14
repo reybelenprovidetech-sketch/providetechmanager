@@ -586,6 +586,15 @@ details.card[open]>summary::before{transform:rotate(45deg)}
 .bpc>.card{padding:20px}.bpn{letter-spacing:-.03em}.bpl{letter-spacing:.05em;font-size:12px;color:var(--mu)}
 .wkc>div{border-width:1px;border-radius:var(--r-lg)}
 .li{padding:14px 16px}
+
+/* Employee leave request print sheet */
+@media print {
+  body.leave-printing * { visibility:hidden !important; }
+  body.leave-printing #leavePrintArea,
+  body.leave-printing #leavePrintArea * { visibility:visible !important; }
+  body.leave-printing #leavePrintArea { position:absolute; inset:0; width:100%; padding:28px; background:#fff; color:#111; font:14px Arial,sans-serif; }
+}
+#lvList .ivr { margin-top:8px; }
 /* Employees / trainees / interviews rows */
 #iv .ivr{grid-template-columns:120px 1fr auto;gap:var(--sp-4);padding:14px 16px;border:1px solid var(--bd);border-left:3px solid var(--bd);border-radius:var(--r-lg);margin-bottom:var(--sp-2);box-shadow:none;transition:border-color var(--t-fast),box-shadow var(--t-fast)}
 #iv .ivr:hover{border-color:color-mix(in srgb,var(--tx) 16%,var(--bd));box-shadow:var(--sh)}
@@ -726,6 +735,34 @@ details.card[open]>summary::before{transform:rotate(45deg)}
 <div class="row" style="align-items:center"><label class="sub" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="seat" checked style="min-width:0;flex:none"> Add to the attendance sheet</label></div>
 <div class="row" style="align-items:center"><button class="b" id="seadd" type="button">Add employee</button><button class="b g" id="secan" type="button" hidden>Cancel edit</button><span class="sub" id="sems" role="status"></span></div>
 <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">Add many at once</summary><div class="sub" style="margin:8px 0">One person per line. Type the position after a comma if you like, for example: Maria Santos, Sales Manager</div><textarea class="in" id="sebk" style="min-height:96px" placeholder="Maria Santos, Sales Manager&#10;Juan Cruz, Graphic Designer"></textarea><div class="row"><button class="b g" id="sebka" type="button">Add these names</button></div></details>
+</div>
+
+<div class="card" id="leaveCard">
+  <div class="ph"><div class="lbl" style="margin:0">EMPLOYEE LEAVE REQUEST</div><span class="sub">Record and print employee leave requests</span></div>
+  <div class="ivf" style="margin-top:10px">
+    <label class="sub">Employee *
+      <select class="in" id="lvEmployee"><option value="">Select employee</option></select>
+    </label>
+    <label class="sub">Date of request *
+      <input class="in" id="lvRequestDate" type="date">
+    </label>
+    <label class="sub">Actual leave date *
+      <input class="in" id="lvLeaveDate" type="date">
+    </label>
+    <label class="sub">Leave type
+      <select class="in" id="lvType"><option>Vacation Leave</option><option>Sick Leave</option><option>Emergency Leave</option><option>Personal Leave</option><option>Other</option></select>
+    </label>
+  </div>
+  <label class="sub" style="display:block;margin-top:10px">Reason / remarks (optional)
+    <textarea class="in" id="lvReason" maxlength="400" style="min-height:56px" placeholder="Enter reason or additional remarks"></textarea>
+  </label>
+  <div class="row" style="align-items:center">
+    <button class="b" type="button" id="lvSave">Save leave request</button>
+    <button class="b g" type="button" id="lvCancel" hidden>Cancel edit</button>
+    <span class="sub" id="lvMessage" role="status"></span>
+  </div>
+  <div class="lbl" style="margin-top:18px">LEAVE REQUEST RECORDS</div>
+  <div id="lvList"></div>
 </div>
 <div class="card"><div class="lbl">EMPLOYEE LIST</div>
 <div class="chips" id="sef" style="margin-bottom:10px"><button class="chip on" data-f="act">Active</button><button class="chip" data-f="res">Resigned</button><button class="chip" data-f="all">All</button></div>
@@ -1779,7 +1816,7 @@ $('#syn').onclick=open;
 })();
 /* ===== UNDO FOR DELETES ===== */
 (()=>{
-const UK=/^(mgr_tasks|mgr_staff|mgr_iv|mgr_tasks2|mgr_emp|mgr_crm|mgr_wb2|mgr_tnames|mgr_tbl_.+)$/;
+const UK=/^(mgr_tasks|mgr_staff|mgr_iv|mgr_tasks2|mgr_emp|mgr_leaves|mgr_crm|mgr_wb2|mgr_tnames|mgr_tbl_.+)$/;
 const cnt=x=>Array.isArray(x)?x.reduce((a,y)=>a+1+cnt(y),0):(x&&typeof x==='object'?Object.values(x).reduce((a,y)=>a+cnt(y),0):0);
 let pend={},tm=null,und=false;
 const el=document.createElement('div');el.id='undo';el.hidden=true;el.innerHTML='<span id="undot"></span><button class="b" id="undob">Undo</button>';document.body.append(el);
@@ -2304,6 +2341,68 @@ $('#sebka').onclick=()=>{const lines=$('#sebk').value.split(/\n/).map(l=>l.trim(
 $('#seimp').onclick=async()=>{const miss=EMP.filter(n=>!E().some(x=>x.n.toLowerCase()===n.toLowerCase()));if(!miss.length)return;if(!await ask('Add '+pl(miss.length,'name')+' from the attendance sheet to the employee list?\n\n'+miss.join(', '),{yes:'Add them',no:'Cancel'}))return;
  miss.forEach((n,i)=>ST.push({id:'st_'+Date.now()+'_'+i,ty:'E',n,pos:'',dp:'',et:'',sd:'',ph:'',em:'',nt:'',st:'Active'}));save();fe='act';stRender()};
 $('#sef').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){fe=b.dataset.f;stRender()}});$('#seq').addEventListener('input',stRender);
+
+
+/* ---------- employee leave requests ---------- */
+const LEAVE_KEY='mgr_leaves';
+let LEAVES=ld(LEAVE_KEY,[]);if(!Array.isArray(LEAVES))LEAVES=[];
+let leaveEdit=null;
+const leaveSave=()=>sv(LEAVE_KEY,LEAVES);
+const leaveDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('en-PH',{year:'numeric',month:'long',day:'numeric'}):'';
+function leaveEmployees(){
+ const sel=$('#lvEmployee'),current=sel.value;
+ const people=E().filter(x=>x.st==='Active').sort((a,b)=>a.n.localeCompare(b.n));
+ sel.innerHTML='<option value="">Select employee</option>'+people.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.n)+'</option>').join('');
+ if(people.some(x=>x.id===current))sel.value=current;
+}
+function leaveRender(){
+ leaveEmployees();
+ const list=$('#lvList');
+ const rows=LEAVES.slice().sort((a,b)=>b.requestDate.localeCompare(a.requestDate));
+ list.innerHTML=rows.length?rows.map(x=>{
+  const emp=ST.find(y=>y.id===x.employeeId);
+  return '<div class="ivr"><div class="ivtm"><b>'+esc(leaveDate(x.leaveDate))+'</b><span>Actual leave date</span></div><div class="ivmn"><b>'+esc(x.employeeName)+'</b><div class="hs">'+esc(x.type)+' · Requested '+esc(leaveDate(x.requestDate))+'</div>'+(x.reason?'<div class="hs">'+esc(x.reason)+'</div>':'')+'</div><div class="ivac"><button class="ib" type="button" data-lv-print="'+esc(x.id)+'" title="Print / save as PDF" aria-label="Print / save as PDF">🖨</button><button class="ib" type="button" data-lv-edit="'+esc(x.id)+'" title="Edit" aria-label="Edit">✎</button><button class="ib" type="button" data-lv-delete="'+esc(x.id)+'" title="Delete" aria-label="Delete">✕</button></div></div>';
+ }).join(''):'<div class="sub" style="padding:10px 0">No leave requests recorded yet.</div>';
+}
+function clearLeave(){
+ leaveEdit=null;$('#lvEmployee').value='';$('#lvRequestDate').value=today;$('#lvLeaveDate').value='';$('#lvType').value='Vacation Leave';$('#lvReason').value='';$('#lvSave').textContent='Save leave request';$('#lvCancel').hidden=true;
+}
+function saveLeave(){
+ const employeeId=$('#lvEmployee').value,person=ST.find(x=>x.id===employeeId);
+ const requestDate=$('#lvRequestDate').value,leaveDateValue=$('#lvLeaveDate').value;
+ if(!person){say('Please select an active employee.');$('#lvEmployee').focus();return}
+ if(!requestDate||!leaveDateValue){say('Please enter both the request date and actual leave date.');return}
+ if(!leaveEdit&&LEAVES.some(x=>x.employeeId===employeeId&&x.leaveDate===leaveDateValue)){
+  say('A leave request for this employee on that date is already recorded.');return;
+ }
+ const rec={id:leaveEdit||('lv_'+Date.now()),employeeId,employeeName:person.n,requestDate,leaveDate:leaveDateValue,type:$('#lvType').value,reason:$('#lvReason').value.trim()};
+ if(leaveEdit){const i=LEAVES.findIndex(x=>x.id===leaveEdit);if(i>=0)LEAVES[i]=rec}
+ else LEAVES.push(rec);
+ leaveSave();clearLeave();leaveRender();say('Leave request saved.');
+}
+function printLeave(id){
+ const x=LEAVES.find(y=>y.id===id);if(!x)return;
+ const html='<!doctype html><html><head><meta charset="utf-8"><title>Employee Leave Request</title><style>body{font:14px Arial,sans-serif;color:#111;padding:38px;max-width:760px;margin:auto}h1{font-size:22px;text-align:center;margin:0 0 8px}.brand{text-align:center;color:#555;margin-bottom:34px}.line{border-bottom:1px solid #bbb;padding:13px 0}.label{font-size:11px;color:#666;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}.value{font-size:15px;font-weight:600}.reason{white-space:pre-wrap;font-weight:400;min-height:45px}.sign{display:flex;gap:70px;margin-top:70px}.sign div{flex:1;border-top:1px solid #333;padding-top:8px;text-align:center;font-size:12px}@media print{body{padding:20px}}</style></head><body><h1>EMPLOYEE LEAVE REQUEST</h1><div class="brand">ProvideTech BrandWave</div><div class="line"><div class="label">Employee name</div><div class="value">'+esc(x.employeeName)+'</div></div><div class="line"><div class="label">Date of request</div><div class="value">'+esc(leaveDate(x.requestDate))+'</div></div><div class="line"><div class="label">Actual leave date</div><div class="value">'+esc(leaveDate(x.leaveDate))+'</div></div><div class="line"><div class="label">Leave type</div><div class="value">'+esc(x.type)+'</div></div><div class="line"><div class="label">Reason / remarks</div><div class="value reason">'+esc(x.reason||'—')+'</div></div><div class="sign"><div>Employee signature</div><div>Authorized approval</div></div><script>window.onload=()=>window.print();<\/script></body></html>';
+ const w=window.open('','_blank','width=850,height=700');
+ if(!w){say('Please allow pop-ups to print or save as PDF.');return}
+ w.document.open();w.document.write(html);w.document.close();
+}
+$('#lvSave').onclick=saveLeave;$('#lvCancel').onclick=clearLeave;
+$('#lvList').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.lvPrint){printLeave(b.dataset.lvPrint);return}
+ if(b.dataset.lvEdit){
+  const x=LEAVES.find(y=>y.id===b.dataset.lvEdit);if(!x)return;
+  leaveEdit=x.id;leaveRender();$('#lvEmployee').value=x.employeeId;$('#lvRequestDate').value=x.requestDate;$('#lvLeaveDate').value=x.leaveDate;$('#lvType').value=x.type;$('#lvReason').value=x.reason||'';
+  $('#lvSave').textContent='Save changes';$('#lvCancel').hidden=false;$('#leaveCard').scrollIntoView({behavior:'smooth',block:'start'});return;
+ }
+ if(b.dataset.lvDelete){
+  const x=LEAVES.find(y=>y.id===b.dataset.lvDelete);if(!x)return;
+  if(await ask('Delete the leave request for '+x.employeeName+'?')){LEAVES=LEAVES.filter(y=>y.id!==x.id);leaveSave();leaveRender()}
+ }
+});
+$('#lvRequestDate').value=today;
+leaveRender();
 
 /* ---------- trainee form ---------- */
 function clearT(){CF.T.pend=null;CF.T.rm=false;CF.T.cur=null;ctUI('T');['#trn','#trp','#trs','#trsd','#tred','#trph','#trem','#trnt'].forEach(q=>$(q).value='');$('#trat').checked=true;tEd=null;$('#trfl').textContent='ADD A TRAINEE';$('#tradd').textContent='Add trainee';$('#trcan').hidden=true}
